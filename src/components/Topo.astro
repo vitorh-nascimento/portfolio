@@ -1,5 +1,6 @@
 ---
-import { nome, sigla } from '../data/contato';
+import icone from '../../public/favicon.svg?raw';
+import { nome } from '../data/contato';
 import { contato, curriculo, secoes, ui } from '../data/textos';
 import { codigoHtml, type Idioma, outroIdioma } from '../lib/i18n';
 import { rotas, secaoDoInicio } from '../lib/rotas';
@@ -22,7 +23,7 @@ const links = [
 
 <header class="topo">
   <div class="largura linha">
-    <a class="nome" href={rotas.inicio[idioma]}><span class="sigla" aria-hidden="true">{sigla}</span>{nome}</a>
+    <a class="nome" href={rotas.inicio[idioma]}><span class="icone" aria-hidden="true" set:html={icone} />{nome}</a>
     <nav aria-label={ui.principal[idioma]}>
       {links.map(({ href, texto }) => <a href={href}>{texto[idioma]}</a>)}
     </nav>
@@ -99,11 +100,12 @@ const links = [
       600 1.2rem/1 var(--titulo);
   }
 
-  .sigla {
+  .icone {
     display: none;
+    flex: none;
+    width: 32px;
+    height: 32px;
     margin-right: 0.6rem;
-    padding-right: 0.6rem;
-    border-right: 1px solid currentColor;
   }
 
   nav {
@@ -180,10 +182,10 @@ const links = [
     }
   }
 
-  /* Entre 920 e 1000 px o menu já aparece e não sobra espaço para a sigla. */
-  @media (min-width: 480px) and (max-width: 919.98px), (min-width: 1000px) {
-    .sigla {
-      display: inline;
+  /* Nos celulares mais estreitos e entre 920 e 1000 px, quando o menu já aparece, não sobra espaço para o ícone. */
+  @media (min-width: 390px) and (max-width: 919.98px), (min-width: 1000px) {
+    .icone {
+      display: block;
     }
   }
 
