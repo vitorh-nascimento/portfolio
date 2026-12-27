@@ -1,5 +1,4 @@
 export const nome = 'Vitor Hugo Nascimento';
-export const sigla = 'VHN';
 export const email = 'vitor.nascimentoprofessional@outlook.com';
 
 export const redes = [
