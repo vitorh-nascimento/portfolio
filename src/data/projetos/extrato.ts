@@ -22,7 +22,7 @@ export const extrato: Projeto = {
     acao: { pt: 'Ver detalhes', en: 'See details' },
   },
   resumo: { pt: 'O mercado do mês em um lugar só: quanto dá para gastar, o que falta em casa e onde sai mais barato.', en: 'The month\'s groceries in one place: how much you can spend, what is missing at home and where it costs less.' },
-  links: [{ rotulo: { pt: 'Abrir o app', en: 'Open the app' }, url: 'https://helian-extrato.vercel.app' }],
+  links: [{ rotulo: { pt: 'Abrir o app', en: 'Open the app' }, url: 'https://falta-em-casa.vercel.app' }],
   capa: {
     tipo: 'celulares',
     cor: 'sky',
