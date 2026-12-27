@@ -1,0 +1,114 @@
+---
+import type { Midia } from '../data/tipos';
+import type { Idioma } from '../lib/i18n';
+import Celular from './Celular.astro';
+import Foto from './Foto.astro';
+
+interface Props {
+  midia: Midia;
+  idioma: Idioma;
+  prioridade?: boolean;
+}
+
+const { midia, idioma, prioridade = false } = Astro.props;
+---
+
+{
+  midia.tipo === 'tela' && (
+    <div class:list={['painel', 'moldura', midia.cor]} data-telas>
+      <div class:list={['tela', { 'sem-margem': midia.pularMargem }]}>
+        <Foto
+          img={midia.img}
+          alt={midia.alt[idioma]}
+          prioridade={prioridade}
+          sizes="(min-width: 1256px) 1104px, (min-width: 600px) 92vw, 160vw"
+        />
+      </div>
+    </div>
+  )
+}
+{
+  midia.tipo === 'celulares' && (
+    <ul class:list={['painel', 'moldura', 'fila', midia.cor]} data-telas>
+      {midia.telas.map((tela, i) => (
+        <Celular img={tela.img} alt={tela.alt[idioma]} prioridade={prioridade && i === 0} />
+      ))}
+    </ul>
+  )
+}
+{
+  midia.tipo === 'foto' && (
+    <div class="foto">
+      <Foto
+        img={midia.img}
+        alt={midia.alt[idioma]}
+        prioridade={prioridade}
+        sizes="(min-width: 1256px) 1216px, calc(100vw - 2.5rem)"
+      />
+    </div>
+  )
+}
+{
+  midia.tipo === 'codigo' && (
+    <div class:list={['painel', 'moldura', midia.cor]}>
+      <pre tabindex="0" role="region" aria-label={midia.rotulo[idioma]}><code>{midia.codigo}</code></pre>
+    </div>
+  )
+}
+
+<style>
+  .moldura {
+    padding: clamp(1rem, 4vw, 3.5rem);
+  }
+
+  .tela {
+    max-height: 330px;
+  }
+
+  /* No celular, a tela de computador aparece recortada para o texto continuar legível. */
+  .tela :global(img) {
+    width: 190%;
+    max-width: none;
+  }
+
+  .sem-margem :global(img) {
+    margin-left: -49%;
+  }
+
+  .fila {
+    display: grid;
+    justify-items: center;
+    gap: 1.5rem;
+  }
+
+  .fila :global(.celular) {
+    width: min(100%, 332px);
+  }
+
+  pre {
+    overflow-x: auto;
+    padding: 1.4rem;
+    border-radius: 10px;
+    background: var(--preto);
+    color: var(--claro);
+    font:
+      400 0.95rem/1.6 ui-monospace,
+      Consolas,
+      monospace;
+  }
+
+  @media (min-width: 600px) {
+    .fila {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .tela {
+      max-height: none;
+    }
+
+    .tela :global(img) {
+      width: 100%;
+      margin-left: 0;
+    }
+  }
+</style>

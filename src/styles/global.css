@@ -1,0 +1,219 @@
+@import '@fontsource/barlow/latin-400.css';
+@import '@fontsource/barlow/latin-500.css';
+@import '@fontsource/barlow/latin-600.css';
+@import '@fontsource/barlow-condensed/latin-600.css';
+
+:root {
+  color-scheme: light dark;
+
+  /* light-dark() escolhe pelo color-scheme: o do aparelho ou o do botão de tema. */
+  --fundo: light-dark(#f5f3ee, #0b0a09);
+  --tinta: light-dark(#161411, #f6f3ed);
+  --tinta-2: light-dark(#3d3933, #cdc6bc);
+  --apagada: light-dark(#625c53, #a39a8e);
+  --linha: light-dark(#d9d4c9, #2c2823);
+  --faixa: light-dark(#0b0a09, #161310);
+  --foco: var(--tinta);
+
+  /* Iguais nos dois temas. */
+  --preto: #0b0a09;
+  --claro: #f6f3ed;
+  --ouro: #c9a45a;
+  --sage: #c2dbc8;
+  --sand: #ecdcb4;
+  --sky: #c9dcef;
+  --coral: #f3cfca;
+  --raio: 14px;
+  --saida: cubic-bezier(0.23, 1, 0.32, 1);
+  --titulo: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 5.5rem;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--tinta);
+  font:
+    400 1.125rem/1.6 Barlow,
+    Arial,
+    sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--titulo);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(2.6rem, 1.8rem + 3.2vw, 4.5rem);
+}
+
+h2.medio {
+  font-size: clamp(2.2rem, 1.7rem + 2vw, 3.4rem);
+}
+
+h3 {
+  font-size: clamp(2rem, 1.6rem + 1.6vw, 3rem);
+}
+
+p,
+ul,
+ol,
+dl,
+dd,
+pre {
+  margin: 0;
+  padding: 0;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.largura {
+  width: min(100% - 2.5rem, 76rem);
+  margin-inline: auto;
+}
+
+.secao {
+  padding-block: clamp(4rem, 9vw, 7.5rem);
+}
+
+/* Faixa preta dos aplicativos. */
+.faixa {
+  --tinta-2: #cdc6bc;
+  --apagada: #a39a8e;
+  --foco: var(--claro);
+  background: var(--faixa);
+  color: var(--claro);
+}
+
+/* Painéis em tom pastel, iguais nos dois temas. O texto é sempre escuro. */
+.painel {
+  --tinta: var(--preto);
+  --tinta-2: #38332a;
+  --apagada: #38332a;
+  --linha: rgb(11 10 9 / 0.28);
+  --foco: var(--preto);
+  overflow: hidden;
+  border-radius: var(--raio);
+  color: var(--preto);
+}
+
+.sage {
+  background: var(--sage);
+}
+
+.sand {
+  background: var(--sand);
+}
+
+.sky {
+  background: var(--sky);
+}
+
+.coral {
+  background: var(--coral);
+}
+
+.tela {
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 1px rgb(11 10 9 / 0.25),
+    0 22px 44px -18px rgb(40 30 10 / 0.45);
+}
+
+.foto {
+  overflow: hidden;
+  border-radius: var(--raio);
+}
+
+.foto img {
+  width: 100%;
+}
+
+.abertura {
+  max-width: 38rem;
+  color: var(--tinta-2);
+  font-size: clamp(1.2rem, 1.1rem + 0.5vw, 1.45rem);
+  line-height: 1.45;
+}
+
+.detalhe {
+  color: var(--apagada);
+  font-size: 1rem;
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+@media print {
+  :root,
+  :root[data-theme] {
+    color-scheme: light;
+  }
+}

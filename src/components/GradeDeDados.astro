@@ -1,0 +1,57 @@
+---
+import type { Projeto } from '../data/tipos';
+import type { Idioma } from '../lib/i18n';
+import CartaoDeDados from './CartaoDeDados.astro';
+
+interface Props {
+  projetos: Projeto[];
+  idioma: Idioma;
+}
+
+const { projetos, idioma } = Astro.props;
+---
+
+<div class="grade">
+  {projetos.map((projeto) => <CartaoDeDados projeto={projeto} idioma={idioma} />)}
+</div>
+
+<style>
+  .grade {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  /* Cartões com tela ocupam a linha toda; recorte e lista dividem uma linha. */
+  @media (min-width: 860px) {
+    .grade {
+      grid-template-columns: repeat(8, 1fr);
+    }
+
+    .grade > :global(*) {
+      grid-column: span 8;
+    }
+
+    .grade > :global(.com-recorte:has(+ .com-lista)) {
+      grid-column: span 5;
+    }
+
+    .grade > :global(.com-recorte + .com-lista) {
+      grid-column: span 3;
+    }
+
+    /* A partir do segundo cartão com tela, a imagem alterna de lado. */
+    .grade > :global(.com-tela:nth-child(even of .com-tela)) {
+      grid-template-columns: 1.75fr 1fr;
+      padding-right: clamp(1.25rem, 4vw, 3.5rem);
+      padding-left: 0;
+    }
+
+    .grade > :global(.com-tela:nth-child(even of .com-tela) > .texto) {
+      order: 2;
+    }
+
+    .grade > :global(.com-tela:nth-child(even of .com-tela) > .tela) {
+      border-radius: 0 10px 0 0;
+    }
+  }
+</style>

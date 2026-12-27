@@ -1,0 +1,152 @@
+---
+import type { Projeto } from '../data/tipos';
+import type { Idioma } from '../lib/i18n';
+import { rotaDoProjeto } from '../lib/rotas';
+import Botao from './Botao.astro';
+import Celular from './Celular.astro';
+import Foto from './Foto.astro';
+import Logo from './Logo.astro';
+import Vhn from './Vhn.astro';
+
+interface Props {
+  projeto: Projeto;
+  idioma: Idioma;
+}
+
+const { projeto, idioma } = Astro.props;
+const { cor, textos, visual, acao } = projeto.cartao;
+const [abrir] = projeto.links;
+---
+
+<article class:list={['app', { invertido: visual.tipo === 'tela' }]}>
+  <div class="texto">
+    <Logo id={projeto.id} viaja />
+    <h3>{projeto.nome[idioma]}</h3>
+    <Vhn id={projeto.id} />
+    {textos.map((texto) => <p class="abertura">{texto[idioma]}</p>)}
+    <p class="detalhe">{projeto.tecnologias[idioma]}</p>
+    <div class="botoes">
+      {abrir && <Botao href={abrir.url}>{abrir.rotulo[idioma]}</Botao>}
+      <Botao href={rotaDoProjeto(projeto)[idioma]} contorno>{acao[idioma]}</Botao>
+    </div>
+  </div>
+  {
+    visual.tipo === 'celulares' && (
+      <ul class:list={['painel', 'dupla', cor]} data-telas>
+        {visual.telas.map((tela) => (
+          <Celular img={tela.img} alt={tela.alt[idioma]} sizes="(min-width: 860px) 320px, 44vw" />
+        ))}
+      </ul>
+    )
+  }
+  {
+    visual.tipo === 'tela' && (
+      <div class:list={['painel', 'computador', cor]} data-telas>
+        <div class="tela">
+          <Foto
+            img={visual.img}
+            alt={visual.alt[idioma]}
+            sizes="(min-width: 860px) 1104px, (min-width: 600px) 110vw, 180vw"
+          />
+        </div>
+      </div>
+    )
+  }
+</article>
+
+<style>
+  .app {
+    display: grid;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .app + .app {
+    margin-top: clamp(4rem, 8vw, 7rem);
+  }
+
+  .texto > :global(.logo) {
+    display: block;
+    width: 72px;
+    margin-bottom: 1.1rem;
+  }
+
+  p {
+    margin-top: 1.1rem;
+  }
+
+  .dupla {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1.25rem;
+    height: clamp(300px, 34vw, 440px);
+    padding: 2rem 1.25rem 0;
+  }
+
+  .dupla :global(.celular) {
+    width: min(44%, 220px);
+  }
+
+  .dupla :global(.celular:last-child) {
+    margin-top: 2.5rem;
+  }
+
+  .computador {
+    padding: clamp(1rem, 2.4vw, 2rem) 0 0 clamp(1rem, 2.4vw, 2rem);
+  }
+
+  .tela {
+    height: clamp(200px, 31vw, 400px);
+    border-radius: 10px 0 0;
+  }
+
+  .tela :global(img) {
+    width: 210%;
+    max-width: none;
+  }
+
+  @media (min-width: 600px) {
+    .tela :global(img) {
+      width: 118%;
+    }
+  }
+
+  @media (min-width: 860px) {
+    .app {
+      grid-template-columns: 1fr 1.75fr;
+      gap: 3rem;
+    }
+
+    .invertido {
+      grid-template-columns: 1.75fr 1fr;
+    }
+
+    .invertido .texto {
+      order: 2;
+    }
+
+    .dupla {
+      height: 440px;
+    }
+
+    .dupla :global(.celular) {
+      width: min(46%, 332px);
+    }
+
+    .tela :global(img) {
+      width: 1104px;
+    }
+  }
+
+  @media (min-width: 1256px) {
+    .dupla {
+      gap: 1.5rem;
+      padding-inline: 0;
+    }
+
+    .dupla :global(.celular) {
+      width: 332px;
+    }
+  }
+</style>

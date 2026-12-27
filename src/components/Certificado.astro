@@ -1,0 +1,59 @@
+---
+import Foto from './Foto.astro';
+
+interface Props {
+  id?: string;
+  img: string;
+  alt: string;
+  titulo: string;
+  paragrafos: string[];
+}
+
+const { id, img, alt, titulo, paragrafos } = Astro.props;
+---
+
+<section class="certificado" id={id}>
+  <div class="papel"><Foto img={img} alt={alt} sizes="(min-width: 720px) 640px, calc(100vw - 2.5rem)" /></div>
+  <div>
+    <h2 class="medio">{titulo}</h2>
+    {paragrafos.map((paragrafo) => <p>{paragrafo}</p>)}
+  </div>
+</section>
+
+<style>
+  .certificado {
+    display: grid;
+    gap: 1.75rem;
+    padding-block: clamp(3rem, 6vw, 5rem);
+  }
+
+  /* 640 px é metade da imagem original: acima disso ela perde nitidez. */
+  .papel {
+    max-width: 640px;
+  }
+
+  .papel :global(img) {
+    border-radius: 10px;
+    box-shadow: 0 0 0 1px var(--linha);
+  }
+
+  p {
+    max-width: 36rem;
+    margin-top: 1rem;
+  }
+
+  @media (min-width: 860px) {
+    .certificado {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 2.5rem;
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .certificado {
+      grid-template-columns: 640px 1fr;
+      gap: 4rem;
+    }
+  }
+</style>

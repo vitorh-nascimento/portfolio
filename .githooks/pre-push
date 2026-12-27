@@ -1,0 +1,8 @@
+#!/bin/sh
+# Recusa push direto na main. Mudanças entram por pull request, com a CI verde.
+while read -r _ _ destino _; do
+  if [ "$destino" = "refs/heads/main" ]; then
+    echo "Push direto na main bloqueado. Envie uma branch e abra um pull request." >&2
+    exit 1
+  fi
+done

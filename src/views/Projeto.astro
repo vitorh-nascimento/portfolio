@@ -1,0 +1,29 @@
+---
+import { palestra } from '../data/ensino';
+import { projetos } from '../data/projetos';
+import { secoes } from '../data/textos';
+import type { Projeto } from '../data/tipos';
+import type { Idioma } from '../lib/i18n';
+import { rotaDoProjeto, rotas, secaoDoInicio } from '../lib/rotas';
+import Caso from './Caso.astro';
+
+interface Props {
+  idioma: Idioma;
+  projeto: Projeto;
+}
+
+const { idioma, projeto } = Astro.props;
+const seguinte = projetos[projetos.indexOf(projeto) + 1];
+const proximo = seguinte
+  ? { href: rotaDoProjeto(seguinte)[idioma], texto: seguinte.nome[idioma] }
+  : { href: rotas.palestra[idioma], texto: palestra.nome[idioma] };
+---
+
+<Caso
+  idioma={idioma}
+  caso={projeto}
+  logo={projeto.id}
+  rota={rotaDoProjeto(projeto)}
+  voltar={{ href: secaoDoInicio(projeto.area, idioma), texto: secoes[projeto.area].voltar[idioma] }}
+  proximo={proximo}
+/>

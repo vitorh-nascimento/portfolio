@@ -1,0 +1,21 @@
+---
+import Abertura from '../components/Abertura.astro';
+import Botao from '../components/Botao.astro';
+import { naoEncontrada } from '../data/textos';
+import Base from '../layouts/Base.astro';
+import { rotas } from '../lib/rotas';
+
+// A hospedagem usa esta mesma página para todos os endereços errados, então ela fala os dois idiomas.
+---
+
+<Base idioma="pt" titulo={naoEncontrada.titulo.pt} descricao={naoEncontrada.resumo.pt}>
+  <div class="largura">
+    <Abertura titulo={naoEncontrada.titulo.pt} resumo={naoEncontrada.resumo.pt}>
+      <p class="abertura" lang="en">{naoEncontrada.titulo.en}. {naoEncontrada.resumo.en}</p>
+      <div class="botoes">
+        <Botao href={rotas.inicio.pt}>{naoEncontrada.acao.pt}</Botao>
+        <Botao href={rotas.inicio.en} contorno><span lang="en">{naoEncontrada.acao.en}</span></Botao>
+      </div>
+    </Abertura>
+  </div>
+</Base>

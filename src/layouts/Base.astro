@@ -1,0 +1,145 @@
+---
+import '../styles/global.css';
+import '../styles/movimento.css';
+import fonteTexto from '@fontsource/barlow/files/barlow-latin-400-normal.woff2?url';
+import fonteTitulo from '@fontsource/barlow-condensed/files/barlow-condensed-latin-600-normal.woff2?url';
+import Contato from '../components/Contato.astro';
+import MapaDoSite from '../components/MapaDoSite.astro';
+import Topo from '../components/Topo.astro';
+import { nome } from '../data/contato';
+import { ui } from '../data/textos';
+import { codigoHtml, type Idioma, outroIdioma } from '../lib/i18n';
+import { type Rota, rotas } from '../lib/rotas';
+
+interface Props {
+  idioma: Idioma;
+  titulo: string;
+  descricao: string;
+  /** Sem rota, a página não é indexada e o botão de idioma leva ao início (caso da 404). */
+  rota?: Rota;
+}
+
+const { idioma, titulo, descricao, rota } = Astro.props;
+const outro = outroIdioma(idioma);
+const absoluto = (caminho: string) => new URL(caminho, Astro.site).href;
+const tituloCompleto = titulo.startsWith(nome) ? titulo : `${titulo} | ${nome}`;
+---
+
+<!doctype html>
+<html lang={codigoHtml[idioma]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descricao} />
+    <meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0a09" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={fonteTexto} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fonteTitulo} as="font" type="font/woff2" crossorigin />
+    {
+      rota ? (
+        <>
+          <link rel="canonical" href={absoluto(rota[idioma])} />
+          <link rel="alternate" hreflang={codigoHtml.pt} href={absoluto(rota.pt)} />
+          <link rel="alternate" hreflang={codigoHtml.en} href={absoluto(rota.en)} />
+          <link rel="alternate" hreflang="x-default" href={absoluto(rota.pt)} />
+          <meta property="og:url" content={absoluto(rota[idioma])} />
+        </>
+      ) : (
+        <meta name="robots" content="noindex" />
+      )
+    }
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={nome} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:locale" content={idioma === 'pt' ? 'pt_BR' : 'en_US'} />
+    <meta property="og:locale:alternate" content={outro === 'pt' ? 'pt_BR' : 'en_US'} />
+    <meta property="og:image" content={absoluto(`/og-${idioma}.png`)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={nome} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      // Aplica o tema escolhido antes da primeira pintura, para a página não piscar.
+      try {
+        const tema = localStorage.getItem('tema');
+        if (tema === 'light' || tema === 'dark') document.documentElement.dataset.theme = tema;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">{ui.pular[idioma]}</a>
+    <Topo idioma={idioma} caminhoNoOutroIdioma={(rota ?? rotas.inicio)[outro]} />
+    <main id="conteudo" tabindex="-1"><slot /></main>
+    <footer class="largura">
+      <Contato idioma={idioma} />
+      <MapaDoSite idioma={idioma} />
+      <div class="fim">
+        <span>{nome}</span>
+        <span>{ui.local[idioma]}</span>
+      </div>
+    </footer>
+    <script>
+      // Marca cada bloco quando ele entra na tela. Só desloca: sem este código, tudo já está no lugar.
+      if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        const observador = new IntersectionObserver(
+          (entradas) => {
+            for (const { isIntersecting, target } of entradas) {
+              if (!isIntersecting) continue;
+              target.setAttribute('data-visto', '');
+              observador.unobserve(target);
+            }
+          },
+          { rootMargin: '0px 0px -12% 0px' },
+        );
+        for (const bloco of document.querySelectorAll('[data-sobe], [data-telas], [data-sequencia]')) {
+          // O que já aparece ao abrir a página não se move.
+          if (bloco.getBoundingClientRect().top < innerHeight) continue;
+          bloco.setAttribute('data-espera', '');
+          observador.observe(bloco);
+        }
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  .pular {
+    position: absolute;
+    top: -5rem;
+    left: 1rem;
+    z-index: 9;
+    padding: 0.75rem 1rem;
+    background: var(--ouro);
+    color: var(--preto);
+  }
+
+  .pular:focus {
+    top: 1rem;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  .fim {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-block: 1.5rem 2rem;
+    border-top: 1px solid var(--linha);
+    color: var(--apagada);
+    font-size: 1rem;
+  }
+
+  @media print {
+    footer,
+    .pular {
+      display: none;
+    }
+  }
+</style>

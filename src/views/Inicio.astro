@@ -1,0 +1,311 @@
+---
+import Botao from '../components/Botao.astro';
+import CabecalhoDeSecao from '../components/CabecalhoDeSecao.astro';
+import CartaoDeApp from '../components/CartaoDeApp.astro';
+import Foto from '../components/Foto.astro';
+import GradeDeDados from '../components/GradeDeDados.astro';
+import Vitrine from '../components/Vitrine.astro';
+import { certificacoes } from '../data/certificacoes';
+import { nome } from '../data/contato';
+import { chamadaDaPalestra as palestra, oficina, palestra as caso } from '../data/ensino';
+import { formacao } from '../data/formacao';
+import { projetosDaArea } from '../data/projetos';
+import { certs, curriculo, ingles, inicio, secoes } from '../data/textos';
+import Base from '../layouts/Base.astro';
+import type { Idioma } from '../lib/i18n';
+import { rotas } from '../lib/rotas';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const dados = projetosDaArea('dados');
+const ciencia = projetosDaArea('ciencia');
+const apps = projetosDaArea('apps');
+const social = projetosDaArea('social');
+const [material] = caso.links;
+---
+
+<Base idioma={idioma} rota={rotas.inicio} titulo={inicio.titulo[idioma]} descricao={inicio.resumo[idioma]}>
+  <section class="largura capa">
+    <h1>{nome}</h1>
+    <p class="abertura">{inicio.resumo[idioma]}</p>
+    <div class="botoes">
+      <Botao href="#dados">{inicio.verProjetos[idioma]}</Botao>
+      <Botao href={rotas.curriculo[idioma]} contorno>{inicio.abrirCurriculo[idioma]}</Botao>
+    </div>
+    <Vitrine idioma={idioma} />
+  </section>
+
+  <section class="largura secao" id="dados">
+    <CabecalhoDeSecao titulo={secoes.dados.titulo[idioma]} resumo={secoes.dados.resumo[idioma]} />
+    <GradeDeDados projetos={dados} idioma={idioma} />
+  </section>
+
+  {
+    ciencia.length > 0 && (
+      <section class="largura secao sem-topo" id="ciencia">
+        <CabecalhoDeSecao titulo={secoes.ciencia.titulo[idioma]} resumo={secoes.ciencia.resumo[idioma]} />
+        <GradeDeDados projetos={ciencia} idioma={idioma} />
+      </section>
+    )
+  }
+
+  <section class="faixa secao" id="apps">
+    <div class="largura">
+      <CabecalhoDeSecao titulo={secoes.apps.titulo[idioma]} resumo={secoes.apps.resumo[idioma]} />
+      {apps.map((projeto) => <CartaoDeApp projeto={projeto} idioma={idioma} />)}
+    </div>
+  </section>
+
+  {
+    social.length > 0 && (
+      <section class="largura secao" id="social">
+        <CabecalhoDeSecao titulo={secoes.social.titulo[idioma]} resumo={secoes.social.resumo[idioma]} />
+        {social.map((projeto) => (
+          <CartaoDeApp projeto={projeto} idioma={idioma} />
+        ))}
+      </section>
+    )
+  }
+
+  <section class:list={['largura secao', { 'sem-topo': social.length > 0 }]} id="ensino">
+    <CabecalhoDeSecao titulo={caso.nome[idioma]} resumo={palestra.resumo[idioma]} />
+    <div class="foto" data-sobe>
+      <Foto
+        img={palestra.foto.img}
+        alt={palestra.foto.alt[idioma]}
+        sizes="(min-width: 1256px) 1216px, calc(100vw - 2.5rem)"
+      />
+    </div>
+    <div class="palestra">
+      <div>
+        {palestra.paragrafos.map((paragrafo) => <p>{paragrafo[idioma]}</p>)}
+        <p>
+          {`${palestra.certificado[idioma]} `}
+          <a href={`${rotas.palestra[idioma]}#certificado`}>{palestra.verCertificado[idioma]}</a>
+        </p>
+        <div class="botoes">
+          <Botao href={rotas.palestra[idioma]}>{palestra.acao[idioma]}</Botao>
+          {material && <Botao href={material.url} contorno>{material.rotulo[idioma]}</Botao>}
+        </div>
+      </div>
+      <ol class="perguntas" data-sequencia>
+        {
+          palestra.perguntas.map((pergunta) => (
+            <li>
+              <b>{pergunta.nome[idioma]}</b>
+              <span>{pergunta.texto[idioma]}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+    <article class="painel sky oficina" data-sobe>
+      <div>
+        <h3>{oficina.nome[idioma]}</h3>
+        <p>{oficina.resumo[idioma]}</p>
+        <a class="link" href={oficina.url}>{oficina.acao[idioma]}</a>
+      </div>
+      <ol>
+        {oficina.dias.map((dia) => <li>{dia[idioma]}</li>)}
+      </ol>
+    </article>
+  </section>
+
+  <section class="largura secao sem-topo formacao" id="formacao">
+    <div>
+      <h2>{certs.titulo[idioma]}</h2>
+      <ul class="lista">
+        {
+          certificacoes.map((certificacao) => (
+            <li>
+              <a href={`${rotas.certificacoes[idioma]}#${certificacao.id}`}>
+                <span>{certificacao.nome}</span>
+                <small>
+                  {certificacao.validade
+                    ? `${certs.ate[idioma]} ${certificacao.validade.slice(0, 4)}`
+                    : certs.naoExpira[idioma]}
+                </small>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="botoes">
+        <Botao href={rotas.certificacoes[idioma]} contorno>{inicio.entenderCertificacoes[idioma]}</Botao>
+      </div>
+    </div>
+    <div>
+      <h2>{curriculo.formacao[idioma]}</h2>
+      <ul class="lista">
+        {
+          formacao.map((curso) => (
+            <li>
+              <div>
+                <span>
+                  {curso.nome[idioma]}
+                  <small>{curso.onde}</small>
+                </span>
+              </div>
+            </li>
+          ))
+        }
+        <li>
+          <a href={rotas.ingles[idioma]}>
+            <span>
+              {ingles.titulo[idioma]}
+              <small>{inicio.inglesResumo[idioma]}</small>
+            </span>
+            <small>B1</small>
+          </a>
+        </li>
+      </ul>
+      <div class="botoes">
+        <Botao href={rotas.curriculo[idioma]} contorno>{inicio.abrirCurriculo[idioma]}</Botao>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sem-topo {
+    padding-top: 0;
+  }
+
+  .capa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: calc(100svh - 69px);
+    padding-top: clamp(1.75rem, 5vh, 3.75rem);
+    text-align: center;
+  }
+
+  h1 {
+    font-size: clamp(3.4rem, 1.6rem + 7.4vw, 7.75rem);
+    line-height: 0.9;
+  }
+
+  .capa .abertura {
+    max-width: 41rem;
+    margin-top: 1.7rem;
+  }
+
+  .capa .botoes {
+    justify-content: center;
+    margin-top: 1.5rem;
+  }
+
+  .palestra {
+    display: grid;
+    gap: 2rem;
+    margin-top: clamp(2rem, 4vw, 3.25rem);
+  }
+
+  .palestra p + p {
+    margin-top: 1rem;
+  }
+
+  .perguntas {
+    border-top: 1px solid var(--linha);
+  }
+
+  .perguntas li {
+    display: grid;
+    gap: 0.15rem;
+    padding: 1.15rem 0;
+    border-bottom: 1px solid var(--linha);
+  }
+
+  b {
+    font-weight: 600;
+  }
+
+  .perguntas span {
+    color: var(--tinta-2);
+  }
+
+  .oficina {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: clamp(3rem, 6vw, 5rem);
+    padding: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .oficina p,
+  .oficina .link {
+    margin-top: 0.8rem;
+  }
+
+  .oficina li {
+    padding: 0.8rem 0;
+    border-top: 1.5px solid var(--linha);
+    font-weight: 600;
+  }
+
+  .formacao {
+    display: grid;
+    gap: 3.5rem;
+  }
+
+  .lista {
+    margin-top: 2rem;
+    border-top: 1px solid var(--linha);
+  }
+
+  .lista a,
+  .lista div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.05rem 0;
+    border-bottom: 1px solid var(--linha);
+    text-decoration: none;
+  }
+
+  .lista span {
+    font-weight: 500;
+  }
+
+  .lista a:hover span {
+    text-decoration: underline;
+  }
+
+  small {
+    flex: none;
+    color: var(--apagada);
+    font-size: 1rem;
+    font-weight: 400;
+  }
+
+  span > small {
+    display: block;
+  }
+
+  @media (min-width: 860px) {
+    .palestra {
+      grid-template-columns: 1fr 1.1fr;
+      gap: 5rem;
+    }
+
+    .oficina {
+      grid-template-columns: 1.2fr 1fr;
+      align-items: center;
+      gap: 4rem;
+    }
+
+    .formacao {
+      grid-template-columns: 1.35fr 1fr;
+      gap: 6rem;
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .capa {
+      padding-top: clamp(1.25rem, 4vh, 3.75rem);
+    }
+  }
+</style>

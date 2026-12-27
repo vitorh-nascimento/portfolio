@@ -1,0 +1,32 @@
+---
+interface Props {
+  titulo: string;
+  resumo: string;
+}
+
+const { titulo, resumo } = Astro.props;
+---
+
+<div class="cabecalho" data-sobe>
+  <h2>{titulo}</h2>
+  <p class="abertura">{resumo}</p>
+</div>
+
+<style>
+  .cabecalho {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: clamp(2rem, 4vw, 3.25rem);
+  }
+
+  @media (min-width: 860px) {
+    .cabecalho {
+      grid-template-columns: 1.15fr 1fr;
+      align-items: end;
+    }
+
+    .abertura {
+      justify-self: end;
+    }
+  }
+</style>

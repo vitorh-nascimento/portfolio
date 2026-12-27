@@ -1,0 +1,26 @@
+---
+import { temLogo, vhn } from '../data/logos';
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+---
+
+{
+  temLogo(id) && (
+    <svg class="vhn" viewBox={`0 0 ${vhn.largura} ${vhn.altura}`} role="img" aria-label="VHN">
+      <path fill="currentColor" d={vhn.d} />
+    </svg>
+  )
+}
+
+<style>
+  .vhn {
+    display: block;
+    width: auto;
+    height: 0.95rem;
+    margin-top: 0.7rem;
+  }
+</style>

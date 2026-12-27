@@ -1,0 +1,23 @@
+---
+import { versoes } from '../lib/imagens';
+
+interface Props {
+  img: string;
+  alt: string;
+  /** Largura real da imagem na tela, contando recortes. Se for menor que a real, a imagem borra. */
+  sizes: string;
+  /** Para imagens da primeira tela. */
+  prioridade?: boolean;
+}
+
+const { img, alt, sizes, prioridade = false } = Astro.props;
+---
+
+<img
+  {...versoes(img)}
+  sizes={sizes}
+  alt={alt}
+  loading={prioridade ? 'eager' : 'lazy'}
+  fetchpriority={prioridade ? 'high' : undefined}
+  decoding="async"
+/>
