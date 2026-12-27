@@ -26,6 +26,7 @@
     "check": "astro check",
     "arquivos": "node scripts/gerar-arquivos.mjs",
     "conferir": "node scripts/conferir.mjs",
+    "kit": "node scripts/gerar-kit.mjs",
     "logos": "node scripts/gerar-logos.mjs",
     "test": "vitest run",
     "prepare": "git config core.hooksPath .githooks || exit 0"

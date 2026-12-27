@@ -23,9 +23,10 @@ O site abre em `http://localhost:4321`.
 | `npm run conferir` | Depois do build: confere rolagem lateral, acessibilidade, nitidez das imagens, animações e links internos em todas as páginas |
 | `npm run conferir -- --capturas capturas` | Salva na pasta `capturas` uma imagem de cada página, largura e tema |
 | `npm run logos` | Refaz `marca/logos/` a partir de `src/data/logos.ts` |
+| `npm run kit` | Refaz `marca/kit/`: logos em PNG, peças de divulgação, carrossel e manual da marca |
 | `npm run arquivos` | Depois do build: refaz os currículos em PDF e as imagens de compartilhamento |
 
-Os três últimos usam o Chromium do Playwright. Instale com `npx playwright install chromium` ou aponte outro navegador na variável `CHROME_PATH`.
+Os quatro últimos usam o Chromium do Playwright. Instale com `npx playwright install chromium` ou aponte outro navegador na variável `CHROME_PATH`.
 
 ## Como mudar o site
 
