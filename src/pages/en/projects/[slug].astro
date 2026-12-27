@@ -1,0 +1,14 @@
+---
+import { projetos } from '../../../data/projetos';
+import type { Projeto as DadosDoProjeto } from '../../../data/tipos';
+import Projeto from '../../../views/Projeto.astro';
+
+export const getStaticPaths = () =>
+  projetos.map((projeto) => ({ params: { slug: projeto.slug.en }, props: { projeto } }));
+
+interface Props {
+  projeto: DadosDoProjeto;
+}
+---
+
+<Projeto idioma="en" projeto={Astro.props.projeto} />

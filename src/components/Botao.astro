@@ -1,0 +1,49 @@
+---
+interface Props {
+  href: string;
+  contorno?: boolean;
+  download?: boolean;
+}
+
+const { href, contorno = false, download } = Astro.props;
+---
+
+<a class:list={['botao', { contorno }]} href={href} download={download}><slot /></a>
+
+<style>
+  .botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    padding: 0.6rem 1.4rem;
+    border-radius: 8px;
+    background: var(--ouro);
+    color: var(--preto);
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      background-color 0.18s ease,
+      transform 0.16s var(--saida);
+  }
+
+  .botao:hover {
+    background: #dcbb78;
+  }
+
+  .contorno {
+    background: none;
+    box-shadow: inset 0 0 0 1.5px currentColor;
+    color: inherit;
+  }
+
+  .contorno:hover {
+    background: rgb(201 164 90 / 0.2);
+  }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .botao:active {
+      transform: scale(0.97);
+    }
+  }
+</style>

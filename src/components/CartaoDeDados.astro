@@ -1,0 +1,182 @@
+---
+import type { Projeto } from '../data/tipos';
+import type { Idioma } from '../lib/i18n';
+import { rotaDoProjeto } from '../lib/rotas';
+import Botao from './Botao.astro';
+import Foto from './Foto.astro';
+import Logo from './Logo.astro';
+import Vhn from './Vhn.astro';
+
+interface Props {
+  projeto: Projeto;
+  idioma: Idioma;
+}
+
+const { projeto, idioma } = Astro.props;
+const { cor, textos, visual, acao } = projeto.cartao;
+const pagina = rotaDoProjeto(projeto)[idioma];
+---
+
+<article class:list={['painel', 'cartao', `com-${visual.tipo}`, cor]} data-telas>
+  <div class="texto">
+    <Logo id={projeto.id} viaja />
+    <h3>{projeto.nome[idioma]}</h3>
+    <Vhn id={projeto.id} />
+    {textos.map((texto) => <p>{texto[idioma]}</p>)}
+    <p class="detalhe">{projeto.tecnologias[idioma]}</p>
+    {
+      visual.tipo === 'tela' ? (
+        <div class="botoes">
+          <Botao href={pagina}>{acao[idioma]}</Botao>
+        </div>
+      ) : (
+        <a class="link abrir" href={pagina}>
+          {acao[idioma]}
+        </a>
+      )
+    }
+  </div>
+  {
+    visual.tipo === 'tela' && (
+      <div class="tela">
+        <Foto
+          img={visual.img}
+          alt={visual.alt[idioma]}
+          sizes="(min-width: 860px) 1104px, (min-width: 600px) 120vw, 160vw"
+        />
+      </div>
+    )
+  }
+  {
+    visual.tipo === 'recorte' && (
+      <div class="tela">
+        <Foto img={visual.img} alt={visual.alt[idioma]} sizes="308px" />
+      </div>
+    )
+  }
+  {
+    visual.tipo === 'lista' && (
+      <ol data-sequencia>
+        {visual.itens.map((item) => (
+          <li>
+            <b>{item.nome[idioma]}</b>
+            <span>{item.texto[idioma]}</span>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+</article>
+
+<style>
+  .cartao {
+    display: grid;
+    gap: 2rem;
+    padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1.25rem, 4vw, 3.5rem) 0;
+  }
+
+  .texto {
+    min-width: 0;
+  }
+
+  .texto > :global(.logo) {
+    display: block;
+    width: 72px;
+    margin-bottom: 1.1rem;
+  }
+
+  p {
+    margin-top: 1rem;
+  }
+
+  .abrir {
+    margin-top: 1rem;
+  }
+
+  .tela {
+    border-radius: 10px 10px 0 0;
+  }
+
+  .com-tela > .tela {
+    height: 270px;
+  }
+
+  .com-tela > .tela :global(img) {
+    width: 190%;
+    max-width: none;
+  }
+
+  /* 308 px é metade da imagem original: acima disso ela perde nitidez. */
+  .com-recorte > .tela {
+    max-width: 308px;
+  }
+
+  .com-lista {
+    align-content: space-between;
+  }
+
+  ol {
+    padding-block: 0 2rem;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 5.2rem 1fr;
+    gap: 1rem;
+    padding: 0.85rem 0;
+    border-top: 1.5px solid var(--linha);
+  }
+
+  b {
+    font-weight: 600;
+  }
+
+  @media (min-width: 600px) {
+    .com-tela > .tela {
+      height: 400px;
+    }
+
+    .com-tela > .tela :global(img) {
+      width: 130%;
+    }
+
+    .com-recorte {
+      grid-template-columns: 1fr minmax(0, 308px);
+    }
+
+    .com-recorte > .tela {
+      align-self: end;
+    }
+
+    .com-recorte > .texto {
+      padding-bottom: 2rem;
+    }
+  }
+
+  @media (min-width: 860px) {
+    .com-tela {
+      grid-template-columns: 1fr 1.75fr;
+      gap: 3rem;
+      padding-right: 0;
+    }
+
+    .com-tela > .texto {
+      padding-bottom: 3.5rem;
+    }
+
+    .com-tela > .tela {
+      align-self: end;
+      height: clamp(420px, 42vw, 540px);
+      border-radius: 10px 0 0;
+    }
+
+    .com-tela > .tela :global(img) {
+      width: 1104px;
+    }
+
+    .com-recorte,
+    .com-lista {
+      padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 2.5rem) 0;
+    }
+  }
+</style>

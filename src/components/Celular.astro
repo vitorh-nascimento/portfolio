@@ -1,0 +1,29 @@
+---
+import Foto from './Foto.astro';
+
+interface Props {
+  img: string;
+  alt: string;
+  sizes?: string;
+  prioridade?: boolean;
+}
+
+const { sizes = '320px', ...resto } = Astro.props;
+---
+
+<li class="celular"><Foto sizes={sizes} {...resto} /></li>
+
+<style>
+  .celular {
+    flex: none;
+    overflow: hidden;
+    border: 6px solid var(--preto);
+    border-radius: 22px;
+    background: var(--preto);
+  }
+
+  .celular :global(img) {
+    width: 100%;
+    border-radius: 16px;
+  }
+</style>

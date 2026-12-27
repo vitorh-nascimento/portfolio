@@ -1,0 +1,168 @@
+---
+import Abertura from '../components/Abertura.astro';
+import { certificacoes, renovacao } from '../data/certificacoes';
+import { certs, ui } from '../data/textos';
+import Base from '../layouts/Base.astro';
+import { formatarData, type Idioma } from '../lib/i18n';
+import { rotas, secaoDoInicio } from '../lib/rotas';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+---
+
+<Base idioma={idioma} rota={rotas.certificacoes} titulo={certs.titulo[idioma]} descricao={certs.resumo[idioma]}>
+  <div class="largura">
+    <Abertura
+      titulo={certs.titulo[idioma]}
+      resumo={certs.resumo[idioma]}
+      voltar={{ href: secaoDoInicio('formacao', idioma), texto: ui.voltarInicio[idioma] }}
+    />
+    {
+      certificacoes.map((certificacao, i) => (
+        <article id={certificacao.id} class:list={['certificacao', { 'painel sage destaque': i === 0 }]}>
+          <div>
+            <h2>{certificacao.nome}</h2>
+            <p>{certificacao.descricao[idioma]}</p>
+            <a class="link" href={certificacao.credencial} aria-label={`${certs.credencial[idioma]}: ${certificacao.nome}`}>
+              {certs.credencial[idioma]}
+            </a>
+          </div>
+          <div>
+            <h3>{certs.cobre[idioma]}</h3>
+            <ul>
+              {certificacao.competencias.map((competencia) => (
+                <li>{competencia[idioma]}</li>
+              ))}
+            </ul>
+            <dl>
+              <div>
+                <dt>{certs.emitida[idioma]}</dt>
+                <dd>{formatarData(certificacao.emissao, idioma)}</dd>
+              </div>
+              <div>
+                <dt>{certs.validade[idioma]}</dt>
+                <dd>
+                  {certificacao.validade
+                    ? `${certs.ate[idioma]} ${formatarData(certificacao.validade, idioma)}`
+                    : certs.naoExpira[idioma]}
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+      ))
+    }
+
+    <section class="renovacao">
+      <h2 class="medio">{certs.renovam[idioma]}</h2>
+      <div class="emissores">
+        {
+          renovacao.map((item) => (
+            <div class:list={['painel', item.cor]}>
+              <h3>{item.emissor}</h3>
+              {item.paragrafos.map((paragrafo) => (
+                <p>{paragrafo[idioma]}</p>
+              ))}
+            </div>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .certificacao {
+    display: grid;
+    gap: 1.75rem;
+    padding: clamp(2rem, 4vw, 3.25rem) 0;
+    border-bottom: 1px solid var(--linha);
+  }
+
+  .destaque {
+    padding: clamp(1.5rem, 4vw, 3.25rem);
+    border: 0;
+  }
+
+  .certificacao h2 {
+    font-size: clamp(2rem, 1.6rem + 1.6vw, 3rem);
+  }
+
+  .certificacao p {
+    max-width: 34rem;
+    margin-top: 1rem;
+  }
+
+  .certificacao .link {
+    margin-top: 0.75rem;
+  }
+
+  .certificacao h3 {
+    margin-bottom: 0.5rem;
+    font:
+      600 1.125rem/1.6 Barlow,
+      Arial,
+      sans-serif;
+    letter-spacing: 0;
+  }
+
+  .certificacao ul {
+    padding-left: 1.15rem;
+    list-style: disc;
+  }
+
+  .certificacao li {
+    padding: 0.18rem 0;
+  }
+
+  dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2.5rem;
+    margin-top: 1.5rem;
+    padding-top: 1.1rem;
+    border-top: 1.5px solid var(--linha);
+  }
+
+  dt {
+    color: var(--apagada);
+    font-size: 1rem;
+  }
+
+  dd {
+    font-weight: 600;
+  }
+
+  .renovacao {
+    padding-block: clamp(3.5rem, 7vw, 6rem);
+  }
+
+  .emissores {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+
+  .emissores > div {
+    padding: clamp(1.5rem, 3.5vw, 2.75rem);
+  }
+
+  .emissores p {
+    max-width: 32rem;
+    margin-top: 0.9rem;
+  }
+
+  @media (min-width: 860px) {
+    .certificacao {
+      grid-template-columns: 1.15fr 1fr;
+      gap: 5rem;
+    }
+
+    .emissores {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

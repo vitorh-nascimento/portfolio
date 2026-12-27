@@ -1,0 +1,153 @@
+/*
+ * Movimento do site. Só vale na tela e para quem não pediu menos movimento.
+ * Os blocos são deslocados, nunca escondidos: se o script falhar, o texto continua legível.
+ */
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Entre páginas, a logo do projeto vai do cartão até o topo da página dele. */
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 0.4s;
+    animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1);
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.22s;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  [data-sobe],
+  [data-telas] :is(.celular, .tela),
+  [data-sequencia] > * {
+    transition: transform 0.8s var(--saida);
+  }
+
+  [data-sobe][data-espera]:not([data-visto]) {
+    transform: translateY(44px);
+  }
+
+  /* Telas sobem dentro do painel, que recorta a sobra. */
+  [data-telas][data-espera]:not([data-visto]) :is(.celular, .tela) {
+    transform: translateY(110px);
+  }
+
+  [data-telas] .celular:nth-child(2) {
+    transition-delay: 0.09s;
+  }
+
+  [data-telas] .celular:nth-child(3) {
+    transition-delay: 0.18s;
+  }
+
+  /* Passos em ordem: cada um chega depois do anterior e a linha de cima se desenha. */
+  [data-sequencia] > * {
+    --ordem: 0;
+    position: relative;
+    transition-duration: 0.6s;
+    transition-delay: calc(var(--ordem) * 0.11s);
+  }
+
+  [data-sequencia] > :nth-child(2) {
+    --ordem: 1;
+  }
+
+  [data-sequencia] > :nth-child(3) {
+    --ordem: 2;
+  }
+
+  [data-sequencia] > :nth-child(4) {
+    --ordem: 3;
+  }
+
+  [data-sequencia] > :nth-child(n + 5) {
+    --ordem: 4;
+  }
+
+  [data-sequencia][data-espera]:not([data-visto]) > * {
+    transform: translateY(26px);
+  }
+
+  .painel[data-sequencia] > *::before,
+  .painel [data-sequencia] > *::before {
+    position: absolute;
+    top: -1.5px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--preto);
+    content: '';
+    transform-origin: left;
+    transition: transform 0.7s var(--saida);
+    transition-delay: calc(0.15s + var(--ordem) * 0.16s);
+  }
+
+  .painel[data-sequencia][data-espera]:not([data-visto]) > *::before,
+  .painel [data-sequencia][data-espera]:not([data-visto]) > *::before {
+    transform: scaleX(0);
+  }
+
+  /* Cada logo tem um gesto próprio, ligado ao que o aplicativo faz. */
+  .logo :is(.base, .acento) {
+    transform-box: view-box;
+    transform-origin: 48px 48px;
+    transition: transform 0.6s var(--saida);
+  }
+
+  [aria-pressed='true'] .logo-helian .base {
+    transform: rotate(90deg);
+  }
+
+  [aria-pressed='true'] .logo-quem-fica .acento {
+    transform: translateY(-5px);
+  }
+
+  [aria-pressed='true'] .logo-quem-fica .base {
+    transform: translateY(5px);
+  }
+
+  [aria-pressed='true'] .logo-extrato .acento {
+    transform: translate(5px, -5px);
+  }
+}
+
+@media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  article:hover .logo-helian .base {
+    transform: rotate(90deg);
+  }
+
+  article:hover .logo-quem-fica .acento {
+    transform: translateY(-5px);
+  }
+
+  article:hover .logo-quem-fica .base {
+    transform: translateY(5px);
+  }
+
+  article:hover .logo-extrato .acento {
+    transform: translate(5px, -5px);
+  }
+
+  article:hover .logo-controle-de-vida .acento {
+    transform: scaleX(1.14);
+  }
+
+  /* As telas do cartão se aproximam quando o ponteiro está nele. */
+  .dupla .celular:first-child,
+  .dupla .celular:last-child {
+    transition-duration: 0.5s;
+  }
+
+  .dupla:hover .celular:first-child {
+    transform: translateY(-14px);
+  }
+
+  .dupla:hover .celular:last-child {
+    transform: translateY(-26px);
+  }
+}

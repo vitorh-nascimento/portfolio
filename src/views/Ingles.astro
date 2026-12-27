@@ -1,0 +1,130 @@
+---
+import Abertura from '../components/Abertura.astro';
+import Certificado from '../components/Certificado.astro';
+import Continue from '../components/Continue.astro';
+import { ccaa, toefl } from '../data/formacao';
+import { curriculo, ingles, ui } from '../data/textos';
+import Base from '../layouts/Base.astro';
+import type { Idioma } from '../lib/i18n';
+import { rotas, secaoDoInicio } from '../lib/rotas';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+---
+
+<Base idioma={idioma} rota={rotas.ingles} titulo={ingles.titulo[idioma]} descricao={ingles.resumo[idioma]}>
+  <div class="largura">
+    <Abertura
+      titulo={ingles.titulo[idioma]}
+      resumo={ingles.resumo[idioma]}
+      voltar={{ href: secaoDoInicio('formacao', idioma), texto: ui.voltarInicio[idioma] }}
+    />
+    <section class="painel sand toefl">
+      <div>
+        <h2 class="medio">TOEFL ITP</h2>
+        <p class="total"><b>{toefl.total}</b> {`${ingles.de[idioma]} ${toefl.maximo} ${ingles.pontos[idioma]}`}</p>
+        <p>{toefl.prova[idioma]}</p>
+      </div>
+      <ul>
+        {
+          toefl.partes.map((parte) => (
+            <li>
+              <strong>{parte.nivel}</strong>
+              <div>
+                <h3>{parte.nome[idioma]}</h3>
+                <p>{parte.texto[idioma]}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+    <section class="explicacao">
+      <h2 class="medio">{ingles.oQueE[idioma]}</h2>
+      <div>
+        {toefl.explicacao.map((paragrafo) => <p>{paragrafo[idioma]}</p>)}
+      </div>
+    </section>
+    <Certificado
+      img={ccaa.img}
+      alt={ccaa.alt[idioma]}
+      titulo={ccaa.titulo[idioma]}
+      paragrafos={ccaa.paragrafos.map((paragrafo) => paragrafo[idioma])}
+    />
+    <Continue idioma={idioma} href={rotas.curriculo[idioma]} texto={curriculo.titulo[idioma]} />
+  </div>
+</Base>
+
+<style>
+  .toefl {
+    display: grid;
+    gap: 2rem;
+    padding: clamp(1.5rem, 4vw, 3.5rem);
+  }
+
+  .toefl p {
+    max-width: 34rem;
+    margin-top: 0.6rem;
+    color: var(--tinta-2);
+  }
+
+  .total b {
+    display: block;
+    color: var(--tinta);
+    font:
+      600 clamp(5rem, 3.5rem + 6vw, 8.5rem) / 0.9 var(--titulo);
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: 1rem;
+    padding: 1.25rem 0;
+    border-top: 1.5px solid var(--linha);
+  }
+
+  strong {
+    font:
+      600 3.4rem/1 var(--titulo);
+  }
+
+  h3 {
+    font:
+      600 1.125rem/1.6 Barlow,
+      Arial,
+      sans-serif;
+    letter-spacing: 0;
+  }
+
+  li p {
+    margin-top: 0.2rem;
+  }
+
+  .explicacao {
+    display: grid;
+    gap: 1.25rem 4rem;
+    padding-top: clamp(3rem, 6vw, 5rem);
+  }
+
+  .explicacao p {
+    max-width: 42rem;
+  }
+
+  .explicacao p + p {
+    margin-top: 1rem;
+  }
+
+  @media (min-width: 860px) {
+    .toefl {
+      grid-template-columns: 1fr 1.5fr;
+      gap: 5rem;
+    }
+
+    .explicacao {
+      grid-template-columns: 1fr 1.7fr;
+    }
+  }
+</style>

@@ -1,0 +1,209 @@
+---
+import { nome, sigla } from '../data/contato';
+import { contato, curriculo, secoes, ui } from '../data/textos';
+import { codigoHtml, type Idioma, outroIdioma } from '../lib/i18n';
+import { rotas, secaoDoInicio } from '../lib/rotas';
+
+interface Props {
+  idioma: Idioma;
+  caminhoNoOutroIdioma: string;
+}
+
+const { idioma, caminhoNoOutroIdioma } = Astro.props;
+const outro = codigoHtml[outroIdioma(idioma)];
+const links = [
+  { href: secaoDoInicio('dados', idioma), texto: secoes.dados.titulo },
+  { href: secaoDoInicio('apps', idioma), texto: secoes.apps.titulo },
+  { href: secaoDoInicio('ensino', idioma), texto: secoes.ensino.titulo },
+  { href: rotas.curriculo[idioma], texto: curriculo.titulo },
+  { href: '#contato', texto: contato.curto },
+];
+---
+
+<header class="topo">
+  <div class="largura linha">
+    <a class="nome" href={rotas.inicio[idioma]}><span class="sigla" aria-hidden="true">{sigla}</span>{nome}</a>
+    <nav aria-label={ui.principal[idioma]}>
+      {links.map(({ href, texto }) => <a href={href}>{texto[idioma]}</a>)}
+    </nav>
+    <div class="controles">
+      <a
+        class="controle"
+        href={caminhoNoOutroIdioma}
+        lang={outro}
+        hreflang={outro}
+        aria-label={ui.trocarIdioma[idioma]}>{idioma === 'pt' ? 'EN' : 'PT'}</a
+      >
+      <button class="controle" id="tema" type="button" aria-label={ui.tema[idioma]}>
+        <svg class="lua" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"></path>
+        </svg>
+        <svg class="sol" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path
+            d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"
+          ></path>
+        </svg>
+      </button>
+      <a class="controle menu" href="#mapa">{ui.menu[idioma]}</a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const raiz = document.documentElement;
+  const aparelhoEscuro = matchMedia('(prefers-color-scheme: dark)');
+
+  document.getElementById('tema')?.addEventListener('click', () => {
+    const escuro = raiz.dataset.theme ? raiz.dataset.theme === 'dark' : aparelhoEscuro.matches;
+    raiz.dataset.theme = escuro ? 'light' : 'dark';
+    try {
+      localStorage.setItem('tema', raiz.dataset.theme);
+    } catch {
+      // Sem armazenamento (modo privado), a escolha vale só para esta página.
+    }
+  });
+</script>
+
+<style>
+  .topo {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    border-bottom: 1px solid var(--linha);
+    background: var(--fundo);
+  }
+
+  .linha {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    height: 68px;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  .nome {
+    font:
+      600 1.2rem/1 var(--titulo);
+  }
+
+  .sigla {
+    display: none;
+    margin-right: 0.6rem;
+    padding-right: 0.6rem;
+    border-right: 1px solid currentColor;
+  }
+
+  nav {
+    display: none;
+    gap: 1.9rem;
+    margin-left: auto;
+  }
+
+  .controles {
+    display: flex;
+    align-items: center;
+    gap: 0.15rem;
+  }
+
+  .controle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: inherit;
+    font:
+      600 1.05rem/1 Barlow,
+      Arial,
+      sans-serif;
+    cursor: pointer;
+  }
+
+  .controle:hover {
+    background: rgb(201 164 90 / 0.22);
+  }
+
+  .menu {
+    padding-left: 0.5rem;
+  }
+
+  svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .sol {
+    display: none;
+  }
+
+  :root[data-theme='dark'] .sol {
+    display: block;
+  }
+
+  :root[data-theme='dark'] .lua {
+    display: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) .sol {
+      display: block;
+    }
+
+    :root:not([data-theme='light']) .lua {
+      display: none;
+    }
+  }
+
+  @media (min-width: 480px) {
+    .nome {
+      font-size: 1.45rem;
+    }
+  }
+
+  /* Entre 920 e 1000 px o menu já aparece e não sobra espaço para a sigla. */
+  @media (min-width: 480px) and (max-width: 919.98px), (min-width: 1000px) {
+    .sigla {
+      display: inline;
+    }
+  }
+
+  @media (min-width: 920px) {
+    .linha {
+      gap: 1.5rem;
+    }
+
+    nav {
+      display: flex;
+    }
+
+    .menu {
+      display: none;
+    }
+  }
+
+  @media print {
+    .topo {
+      display: none;
+    }
+  }
+</style>

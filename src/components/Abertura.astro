@@ -1,0 +1,53 @@
+---
+import Logo from './Logo.astro';
+import Vhn from './Vhn.astro';
+
+interface Props {
+  titulo: string;
+  /** Id do projeto, para mostrar a logo quando houver. */
+  logo?: string | undefined;
+  resumo: string;
+  voltar?: { href: string; texto: string };
+}
+
+const { titulo, logo, resumo, voltar } = Astro.props;
+---
+
+<header>
+  {
+    voltar && (
+      <a class="link" href={voltar.href}>
+        {voltar.texto}
+      </a>
+    )
+  }
+  {logo && <Logo id={logo} viaja />}
+  <h1>{titulo}</h1>
+  {logo && <Vhn id={logo} />}
+  <p class="abertura">{resumo}</p>
+  <slot />
+</header>
+
+<style>
+  header {
+    padding-block: 1rem clamp(2rem, 4vw, 3.5rem);
+  }
+
+  header > :global(.logo) {
+    display: block;
+    width: clamp(72px, 9vw, 104px);
+    margin-top: 0.75rem;
+  }
+
+  h1 {
+    margin-top: 0.75rem;
+    font-size: clamp(3rem, 1.6rem + 5.8vw, 6.5rem);
+    line-height: 0.92;
+    overflow-wrap: break-word;
+  }
+
+  .abertura {
+    max-width: 44rem;
+    margin-top: 1.25rem;
+  }
+</style>

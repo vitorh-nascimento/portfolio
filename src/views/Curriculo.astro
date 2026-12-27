@@ -1,0 +1,271 @@
+---
+import Abertura from '../components/Abertura.astro';
+import Botao from '../components/Botao.astro';
+import { certificacoes } from '../data/certificacoes';
+import { email, nome, redes } from '../data/contato';
+import { oficina, palestra } from '../data/ensino';
+import { formacao, tecnologias, trajetoria } from '../data/formacao';
+import { projetos } from '../data/projetos';
+import { contato, curriculo, ui } from '../data/textos';
+import Base from '../layouts/Base.astro';
+import { formatarData, type Idioma } from '../lib/i18n';
+import { rotaDoProjeto, rotas } from '../lib/rotas';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const semProtocolo = (url: string) => url.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '');
+---
+
+<Base idioma={idioma} rota={rotas.curriculo} titulo={curriculo.titulo[idioma]} descricao={curriculo.resumo[idioma]}>
+  <article class="largura">
+    <div class="na-tela">
+      <Abertura titulo={curriculo.titulo[idioma]} resumo={curriculo.resumo[idioma]}>
+        <div class="botoes">
+          <Botao href={curriculo.pdf[idioma]} download>{curriculo.baixar[idioma]}</Botao>
+        </div>
+      </Abertura>
+    </div>
+    <header class="no-papel">
+      <p class="nome">{nome}</p>
+      <p>{curriculo.resumo[idioma]}</p>
+    </header>
+
+    <div class="colunas">
+      <div>
+        <section>
+          <h2>{curriculo.trajetoria[idioma]}</h2>
+          <ol>
+            {
+              trajetoria.map((etapa) => (
+                <li>
+                  <b>{etapa.cargo[idioma]}</b>
+                  {etapa.atual && <span>{curriculo.atual[idioma]}</span>}
+                </li>
+              ))
+            }
+          </ol>
+        </section>
+        <section>
+          <h2>{curriculo.projetos[idioma]}</h2>
+          <ul>
+            {
+              projetos.map((projeto) => (
+                <li>
+                  <a href={rotaDoProjeto(projeto)[idioma]}>{projeto.nome[idioma]}</a>
+                  <span>{projeto.curriculo[idioma]}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+        <section>
+          <h2>{curriculo.ensino[idioma]}</h2>
+          <ul>
+            <li>
+              <a href={rotas.palestra[idioma]}>{palestra.nome[idioma]}</a>
+              <span>{curriculo.palestra[idioma]}</span>
+            </li>
+            <li>
+              <a href={oficina.url}>{oficina.nome[idioma]}</a>
+              <span>{oficina.curriculo[idioma]}</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+      <div>
+        <section>
+          <h2>{contato.curto[idioma]}</h2>
+          <ul>
+            <li>
+              <b>{contato.email[idioma]}</b>
+              <a class="simples" href={`mailto:${email}`}>{email}</a>
+            </li>
+            {
+              redes.map((rede) => (
+                <li>
+                  <b>{rede.nome}</b>
+                  <a class="simples" href={rede.url}>
+                    {semProtocolo(rede.url)}
+                  </a>
+                </li>
+              ))
+            }
+            <li><span>{ui.local[idioma]}</span></li>
+          </ul>
+        </section>
+        <section>
+          <h2>{curriculo.tecnologias[idioma]}</h2>
+          <ul>
+            {
+              tecnologias.map((grupo) => (
+                <li>
+                  <b>{grupo.nome[idioma]}</b>
+                  <span>{grupo.lista}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+        <section>
+          <h2>{curriculo.certificacoes[idioma]}</h2>
+          <ul>
+            {
+              certificacoes.map((certificacao) => (
+                <li>
+                  <a href={certificacao.credencial}>{certificacao.nome}</a>
+                  <span>
+                    {certificacao.validade
+                      ? `${curriculo.validaAte[idioma]} ${formatarData(certificacao.validade, idioma)}`
+                      : curriculo.naoExpira[idioma]}
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+        <section>
+          <h2>{curriculo.formacao[idioma]}</h2>
+          <ul>
+            {
+              formacao.map((curso) => (
+                <li>
+                  <b>{curso.nome[idioma]}</b>
+                  <span>{curso.onde}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+        <section>
+          <h2>{curriculo.ingles[idioma]}</h2>
+          <ul>
+            <li>
+              <a href={rotas.ingles[idioma]}>{curriculo.toefl[idioma]}</a>
+              <span>{curriculo.toeflPartes[idioma]}</span>
+            </li>
+            <li>
+              <b>{curriculo.ccaa[idioma]}</b>
+              <span>{curriculo.ccaaDetalhe[idioma]}</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .no-papel {
+    display: none;
+  }
+
+  .colunas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+    padding-bottom: clamp(4rem, 8vw, 7rem);
+  }
+
+  section + section {
+    margin-top: 2.75rem;
+  }
+
+  h2 {
+    margin-bottom: 0.75rem;
+    font-size: 2.2rem;
+  }
+
+  li {
+    padding: 0.9rem 0;
+    border-top: 1px solid var(--linha);
+  }
+
+  b,
+  li a {
+    display: block;
+    font-weight: 600;
+  }
+
+  li .simples {
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+
+  span {
+    color: var(--tinta-2);
+  }
+
+  @media (min-width: 860px) {
+    .colunas {
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+      gap: 6rem;
+    }
+  }
+
+  /* Versão em PDF: gerada desta mesma página por `npm run arquivos`. */
+  @media print {
+    @page {
+      size: A4;
+      margin: 13mm 14mm;
+    }
+
+    :global(body) {
+      background: #fff;
+      font-size: 9.6pt;
+      line-height: 1.38;
+    }
+
+    .largura {
+      width: 100%;
+    }
+
+    .na-tela {
+      display: none;
+    }
+
+    .no-papel {
+      display: block;
+      margin-bottom: 5mm;
+      padding-bottom: 4mm;
+      border-bottom: 1.5pt solid #0b0a09;
+    }
+
+    .nome {
+      font:
+        600 27pt/1 var(--titulo);
+    }
+
+    .nome + p {
+      margin-top: 2mm;
+      font-size: 11pt;
+    }
+
+    .colunas {
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: 9mm;
+      padding: 0;
+    }
+
+    section + section {
+      margin-top: 4mm;
+    }
+
+    h2 {
+      margin-bottom: 1.5mm;
+      font-size: 15pt;
+      break-after: avoid;
+    }
+
+    li {
+      padding: 1.1mm 0;
+      break-inside: avoid;
+    }
+
+    a {
+      text-decoration: none;
+    }
+  }
+</style>

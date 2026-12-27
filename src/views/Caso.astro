@@ -1,0 +1,171 @@
+---
+import Abertura from '../components/Abertura.astro';
+import Botao from '../components/Botao.astro';
+import Continue from '../components/Continue.astro';
+import Midia from '../components/Midia.astro';
+import type { Caso } from '../data/tipos';
+import Base from '../layouts/Base.astro';
+import type { Idioma } from '../lib/i18n';
+import type { Rota } from '../lib/rotas';
+
+interface Props {
+  idioma: Idioma;
+  caso: Caso;
+  logo?: string | undefined;
+  rota: Rota;
+  voltar: { href: string; texto: string };
+  proximo: { href: string; texto: string };
+}
+
+const { idioma, caso, logo, rota, voltar, proximo } = Astro.props;
+---
+
+<Base idioma={idioma} rota={rota} titulo={caso.nome[idioma]} descricao={caso.resumo[idioma]}>
+  <article class="largura">
+    <Abertura logo={logo} titulo={caso.nome[idioma]} resumo={caso.resumo[idioma]} voltar={voltar}>
+      {
+        caso.links.length > 0 && (
+          <div class="botoes">
+            {caso.links.map((link, i) => (
+              <Botao href={link.url} contorno={i > 0}>
+                {link.rotulo[idioma]}
+              </Botao>
+            ))}
+          </div>
+        )
+      }
+    </Abertura>
+    <Midia midia={caso.capa} idioma={idioma} prioridade />
+    {caso.notaDaCapa && <p class="detalhe nota">{caso.notaDaCapa[idioma]}</p>}
+
+    <section class="contexto" data-sobe>
+      <h2 class="medio">{caso.contexto.titulo[idioma]}</h2>
+      <div>
+        {caso.contexto.paragrafos.map((paragrafo) => <p>{paragrafo[idioma]}</p>)}
+      </div>
+    </section>
+
+    <section class="passos">
+      <h2>{caso.passos.titulo[idioma]}</h2>
+      <ol class:list={['painel', caso.passos.cor]} data-sequencia>
+        {
+          caso.passos.itens.map((passo) => (
+            <li>
+              <b>{passo.nome[idioma]}</b>
+              <span>{passo.texto[idioma]}</span>
+            </li>
+          ))
+        }
+      </ol>
+      {caso.extra && <Midia midia={caso.extra} idioma={idioma} />}
+    </section>
+    <slot />
+
+    <section class="decisoes">
+      <h2 class="medio">{caso.decisoes.titulo[idioma]}</h2>
+      <dl data-sequencia>
+        {
+          caso.decisoes.itens.map((decisao) => (
+            <div>
+              <dt>{decisao.nome[idioma]}</dt>
+              <dd>{decisao.texto[idioma]}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+    <Continue idioma={idioma} {...proximo} />
+  </article>
+</Base>
+
+<style>
+  .nota {
+    margin-top: 1rem;
+  }
+
+  .contexto {
+    display: grid;
+    gap: 1.25rem 4rem;
+    padding-block: clamp(3rem, 6vw, 5rem);
+  }
+
+  .contexto p {
+    max-width: 42rem;
+  }
+
+  .contexto p + p {
+    margin-top: 1rem;
+  }
+
+  .passos {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .passos h2 {
+    margin-bottom: 0.75rem;
+  }
+
+  ol {
+    display: grid;
+    padding: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  li {
+    padding: 1.1rem 0;
+    border-top: 1.5px solid var(--linha);
+  }
+
+  b {
+    display: block;
+    font:
+      600 1.6rem/1.15 var(--titulo);
+  }
+
+  span {
+    display: block;
+    margin-top: 0.3rem;
+    color: var(--tinta-2);
+  }
+
+  .decisoes {
+    padding-block: clamp(3rem, 6vw, 5rem);
+  }
+
+  dl {
+    margin-top: 2rem;
+    border-top: 1px solid var(--linha);
+  }
+
+  dl > div {
+    display: grid;
+    gap: 0.4rem 4rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--linha);
+  }
+
+  dt {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  dd {
+    max-width: 42rem;
+    color: var(--tinta-2);
+  }
+
+  @media (min-width: 860px) {
+    .contexto,
+    dl > div {
+      grid-template-columns: 1fr 1.7fr;
+    }
+
+    ol {
+      grid-auto-columns: 1fr;
+      grid-auto-flow: column;
+      gap: 1.75rem;
+    }
+  }
+</style>

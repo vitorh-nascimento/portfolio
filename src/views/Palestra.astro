@@ -1,0 +1,30 @@
+---
+import Certificado from '../components/Certificado.astro';
+import { certificadoDaPalestra as certificado, palestra } from '../data/ensino';
+import { curriculo, secoes } from '../data/textos';
+import type { Idioma } from '../lib/i18n';
+import { rotas, secaoDoInicio } from '../lib/rotas';
+import Caso from './Caso.astro';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+---
+
+<Caso
+  idioma={idioma}
+  caso={palestra}
+  rota={rotas.palestra}
+  voltar={{ href: secaoDoInicio('ensino', idioma), texto: secoes.ensino.voltar[idioma] }}
+  proximo={{ href: rotas.curriculo[idioma], texto: curriculo.titulo[idioma] }}
+>
+  <Certificado
+    id="certificado"
+    img={certificado.img}
+    alt={certificado.alt[idioma]}
+    titulo={certificado.titulo[idioma]}
+    paragrafos={[certificado.texto[idioma]]}
+  />
+</Caso>
