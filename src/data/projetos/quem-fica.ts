@@ -22,7 +22,7 @@ export const quemFica: Projeto = {
   },
   resumo: { pt: 'O app que organiza o jogo da semana: da lista de presença ao Pix da quadra.', en: 'The app that organizes the weekly game, from the attendance list to the Pix payment for the court.' },
   // Só este endereço, com "-mu". Sem o "-mu" o site é de outras pessoas.
-  links: [{ rotulo: { pt: 'Abrir o app', en: 'Open the app' }, url: 'https://quem-fica-mu.vercel.app/' }],
+  links: [{ rotulo: { pt: 'Abrir o app', en: 'Open the app' }, url: 'https://quem-fica-app.vercel.app/' }],
   capa: {
     tipo: 'celulares',
     cor: 'sage',
