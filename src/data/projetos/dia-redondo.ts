@@ -51,6 +51,7 @@ export const diaRedondo: Projeto = {
   decisoes: {
     titulo: { pt: 'Decisões do projeto', en: 'Project decisions' },
     itens: [
+      { nome: { pt: 'Uso pessoal, aberto a quem quiser', en: 'Personal use, open to anyone' }, texto: { pt: 'Fiz para a minha rotina, e qualquer pessoa pode usar de graça. Como roda em serviços gratuitos, a sincronização não foi feita para muita gente ao mesmo tempo.', en: 'I built it for my own routine, and anyone can use it for free. It runs on free services, so sync is not built for many people at once.' } },
       { nome: { pt: 'Sem sequência que zera', en: 'No streak to lose' }, texto: { pt: 'XP e níveis só somam. Falhar um dia não tira o que já foi feito.', en: 'XP and levels only go up. Missing a day does not take away what you did.' } },
       { nome: { pt: 'Dado de saúde só com aceite', en: 'Health data only with consent' }, texto: { pt: 'Sono, água e humor ficam desligados até a pessoa concordar.', en: 'Sleep, water and mood stay off until the person agrees.' } },
       { nome: { pt: 'Conta opcional', en: 'Optional account' }, texto: { pt: 'Os dados ficam no navegador, e o app funciona sem internet. Quem quiser sincronizar entra com o Google, e os dados de saúde e humor sobem criptografados com uma senha da própria pessoa.', en: 'Data stays in the browser, and the app works offline. To sync, sign in with Google. Health and mood data is uploaded encrypted with a password only you know.' } },
