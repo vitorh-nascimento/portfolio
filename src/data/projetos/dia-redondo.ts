@@ -1,12 +1,10 @@
 import { igual } from '../../lib/i18n';
 import type { Projeto } from '../tipos';
 
-// Fora do site por enquanto. Para publicar: inclua as imagens tr-*@1.webp e tr-*@2.webp em
-// src/assets/img, preencha `links` e troque `publicado` para true.
-export const tridia: Projeto = {
-  id: 'tridia',
+export const diaRedondo: Projeto = {
+  id: 'dia-redondo',
   area: 'apps',
-  publicado: false,
+  publicado: true,
   nome: igual('Dia Redondo'),
   slug: igual('dia-redondo'),
   tecnologias: { pt: 'PWA em JavaScript e Firebase', en: 'PWA in JavaScript and Firebase' },
@@ -16,21 +14,21 @@ export const tridia: Projeto = {
     visual: {
       tipo: 'celulares',
       telas: [
-        { img: 'tr-hoje', alt: { pt: 'Dia Redondo: tela Hoje com duas das três partes do dia fechadas, em dados de exemplo', en: 'Dia Redondo: Today screen with two of the three parts of the day completed, in sample data' } },
-        { img: 'tr-tarefas', alt: { pt: 'Dia Redondo: lista de tarefas com focos do dia', en: 'Dia Redondo: task list with the day\'s focus tasks' } },
+        { img: 'dr-hoje', alt: { pt: 'Dia Redondo: tela Hoje com duas das três partes do dia fechadas, em dados de exemplo', en: 'Dia Redondo: Today screen with two of the three parts of the day completed, in sample data' } },
+        { img: 'dr-tarefas', alt: { pt: 'Dia Redondo: lista de tarefas com focos do dia', en: 'Dia Redondo: task list with the day\'s focus tasks' } },
       ],
     },
     acao: { pt: 'Ver detalhes', en: 'See details' },
   },
   resumo: { pt: 'Um app de rotina em que o dia fecha com uma coisa feita, um cuidado e um tempo livre.', en: 'A routine app where the day is complete with one thing done, one act of care and some free time.' },
-  links: [],
+  links: [{ rotulo: { pt: 'Abrir o app', en: 'Open the app' }, url: 'https://dia-redondo.vercel.app' }],
   capa: {
     tipo: 'celulares',
     cor: 'coral',
     telas: [
-      { img: 'tr-hoje', alt: { pt: 'Dia Redondo: tela Hoje com duas das três partes do dia fechadas, em dados de exemplo', en: 'Dia Redondo: Today screen with two of the three parts of the day completed, in sample data' } },
-      { img: 'tr-tarefas', alt: { pt: 'Dia Redondo: lista de tarefas com focos do dia', en: 'Dia Redondo: task list with the day\'s focus tasks' } },
-      { img: 'tr-mente', alt: { pt: 'Dia Redondo: registro opcional de humor e atividades de lazer', en: 'Dia Redondo: optional mood log and leisure activities' } },
+      { img: 'dr-hoje', alt: { pt: 'Dia Redondo: tela Hoje com duas das três partes do dia fechadas, em dados de exemplo', en: 'Dia Redondo: Today screen with two of the three parts of the day completed, in sample data' } },
+      { img: 'dr-tarefas', alt: { pt: 'Dia Redondo: lista de tarefas com focos do dia', en: 'Dia Redondo: task list with the day\'s focus tasks' } },
+      { img: 'dr-semana', alt: { pt: 'Dia Redondo: resumo da semana com dias fechados, hábitos e tarefas, em dados de exemplo', en: 'Dia Redondo: week summary with completed days, habits and tasks, in sample data' } },
     ],
   },
   contexto: {
@@ -46,7 +44,7 @@ export const tridia: Projeto = {
     itens: [
       { nome: { pt: 'Fazer', en: 'Do' }, texto: { pt: 'Escolher até três focos. A quarta tarefa fica para outro dia.', en: 'Pick up to three focus tasks. The fourth waits for another day.' } },
       { nome: { pt: 'Cuidar', en: 'Care' }, texto: { pt: 'Marcar hábitos de corpo e mente em um toque.', en: 'Mark body and mind habits with one tap.' } },
-      { nome: { pt: 'Aproveitar', en: 'Enjoy' }, texto: { pt: 'Reservar uma hora para o que faz bem.', en: 'Set aside an hour for something that does you good.' } },
+      { nome: { pt: 'Aproveitar', en: 'Enjoy' }, texto: { pt: 'Marcar um horário para o que faz bem.', en: 'Set a time for something that does you good.' } },
       { nome: { pt: 'Rever', en: 'Look back' }, texto: { pt: 'Ver a semana e ajustar um hábito.', en: 'See the week and adjust a habit.' } },
     ],
   },
@@ -55,7 +53,7 @@ export const tridia: Projeto = {
     itens: [
       { nome: { pt: 'Sem sequência que zera', en: 'No streak to lose' }, texto: { pt: 'XP e níveis só somam. Falhar um dia não tira o que já foi feito.', en: 'XP and levels only go up. Missing a day does not take away what you did.' } },
       { nome: { pt: 'Dado de saúde só com aceite', en: 'Health data only with consent' }, texto: { pt: 'Sono, água e humor ficam desligados até a pessoa concordar.', en: 'Sleep, water and mood stay off until the person agrees.' } },
-      { nome: { pt: 'O aparelho é a cópia de trabalho', en: 'The device holds the working copy' }, texto: { pt: 'O app funciona sem internet e une os registros item a item na sincronização.', en: 'The app works without internet and merges entries one by one when it syncs.' } },
+      { nome: { pt: 'Sem cadastro', en: 'No sign-up' }, texto: { pt: 'Os dados ficam no navegador, e o app funciona sem internet. A sincronização na nuvem, por enquanto, é só da minha conta.', en: 'Data stays in the browser, and the app works offline. For now, cloud sync is only for my own account.' } },
       { nome: { pt: 'Sem inteligência artificial', en: 'No artificial intelligence' }, texto: { pt: 'Os conselhos são contas simples, feitas no próprio aparelho.', en: 'The advice comes from simple math, done on the device itself.' } },
     ],
   },

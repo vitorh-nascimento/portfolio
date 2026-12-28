@@ -6,7 +6,7 @@ import { controleDeVida } from './controle-de-vida';
 import { quemFica } from './quem-fica';
 import { helian } from './helian';
 import { extrato } from './extrato';
-import { tridia } from './tridia';
+import { diaRedondo } from './dia-redondo';
 import { vamosConversar } from './vamos-conversar';
 
 /** A ordem desta lista é a ordem no site. */
@@ -18,7 +18,7 @@ const todos: Projeto[] = [
   quemFica,
   helian,
   extrato,
-  tridia,
+  diaRedondo,
   vamosConversar,
 ];
 

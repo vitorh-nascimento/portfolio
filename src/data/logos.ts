@@ -46,7 +46,7 @@ export const logos = {
       '<path class="base" fill="{a}" d="M31 18h23.5L72 35.5V72a6 6 0 0 1-6 6H31a6 6 0 0 1-6-6V24a6 6 0 0 1 6-6z"/>' +
       '<path fill="{f}" d="M34 39h28v5.5H34z"/><path class="acento" fill="none" stroke="{d}" stroke-width="5" stroke-linejoin="round" d="M32 61h7.5l4.5-8.5 7 16 4.5-7.5H65"/>',
   },
-  tridia: {
+  'dia-redondo': {
     nome: 'Dia Redondo',
     fundo: '#5140cc',
     destaque: '#ffb13b',

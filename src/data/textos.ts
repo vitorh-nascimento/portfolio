@@ -17,7 +17,7 @@ export const ui = {
 export const secoes = {
   dados: { titulo: { pt: 'Projetos de dados', en: 'Data projects' }, voltar: { pt: 'Voltar aos projetos', en: 'Back to projects' }, resumo: { pt: 'Projetos com código público e um sistema que fiz para o meu dia a dia.', en: 'Projects with public code and one system I built for my own daily life.' } },
   ciencia: { titulo: { pt: 'Ciência de dados', en: 'Data science' }, voltar: { pt: 'Voltar aos projetos', en: 'Back to projects' }, resumo: { pt: 'Modelos e análises, da pergunta ao resultado.', en: 'Models and analysis, from the question to the result.' } },
-  apps: { titulo: { pt: 'Aplicativos', en: 'Apps' }, voltar: { pt: 'Voltar aos aplicativos', en: 'Back to apps' }, resumo: { pt: 'O jogo da semana, a fatura do cartão e a compra do mercado, cada um com seu app.', en: 'The weekly game, the credit card bill and the grocery run, each with its own app.' } },
+  apps: { titulo: { pt: 'Aplicativos', en: 'Apps' }, voltar: { pt: 'Voltar aos aplicativos', en: 'Back to apps' }, resumo: { pt: 'O jogo da semana, a fatura do cartão, a compra do mercado e a rotina do dia, cada um com seu app.', en: 'The weekly game, the credit card bill, the grocery run and the daily routine, each with its own app.' } },
   social: { titulo: { pt: 'Projeto social', en: 'Community project' }, voltar: { pt: 'Voltar ao projeto social', en: 'Back to the community project' }, resumo: { pt: 'Política da cidade em linguagem clara, com clube do livro e encontros abertos.', en: 'Local politics in plain language, with a book club and open meetups.' } },
   ensino: { titulo: { pt: 'Ensino', en: 'Teaching' }, voltar: { pt: 'Voltar para ensino', en: 'Back to teaching' } },
 };
@@ -55,6 +55,15 @@ export const inicio = {
         { img: 'de-inicio', alt: { pt: 'Falta em Casa: resumo do mês com valor disponível na meta, em dados de exemplo', en: 'Falta em Casa: month summary with the budget still available, in sample data' } },
         { img: 'de-compra', alt: { pt: 'Falta em Casa: lista de compras com preço de cada item', en: 'Falta em Casa: shopping list with the price of each item' } },
         { img: 'de-estoque', alt: { pt: 'Falta em Casa: estoque de casa com avisos de reposição e validade', en: 'Falta em Casa: home stock with restock and expiry alerts' } },
+      ],
+    },
+    {
+      id: 'dia-redondo',
+      frase: { pt: 'Fecha o dia com uma tarefa, um cuidado e um descanso.', en: 'Completes the day with one task, one act of care and some rest.' },
+      telas: [
+        { img: 'dr-tarefas', alt: { pt: 'Dia Redondo: lista de tarefas com focos do dia', en: 'Dia Redondo: task list with the day\'s focus tasks' } },
+        { img: 'dr-hoje', alt: { pt: 'Dia Redondo: tela Hoje com duas das três partes do dia fechadas, em dados de exemplo', en: 'Dia Redondo: Today screen with two of the three parts of the day completed, in sample data' } },
+        { img: 'dr-semana', alt: { pt: 'Dia Redondo: resumo da semana com dias fechados, hábitos e tarefas, em dados de exemplo', en: 'Dia Redondo: week summary with completed days, habits and tasks, in sample data' } },
       ],
     },
   ],
