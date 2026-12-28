@@ -1,8 +1,10 @@
 # Calendário de posts: 4 a 29 de janeiro de 2027
 
-Dois posts por semana no LinkedIn, terça e quinta. Nos outros dias, uma tarefa curta. O site pessoal abre a série e os apps aparecem sempre como projetos em construção.
+Dois posts por semana no LinkedIn, terça e quinta. Nos outros dias, uma tarefa curta. O site pessoal abre a série de janeiro e os apps aparecem sempre como projetos em construção.
 
 Os textos estão em `posts/`. As imagens estão em `../pecas/` ou nesta pasta.
+
+**Já publicado:** o post do Dia Redondo saiu em 28/12/2026, antes da série. O texto e o carrossel estão em `marketing/linkedin/`, no repositório `dia-redondo`.
 
 ## Semana a semana
 
@@ -11,7 +13,7 @@ Os textos estão em `posts/`. As imagens estão em `../pecas/` ou nesta pasta.
 | 1 | O site | 5/1: site no ar | 7/1: caso da palestra |
 | 2 | Como os apps guardam dados | 12/1: quatro jeitos de guardar | 14/1: Quem Fica |
 | 3 | Do trabalho para casa | 19/1: GenieOps | 21/1: Mês em Flor |
-| 4 | O que vai mudar | 26/1: Falta em Casa | 28/1: Dia Redondo |
+| 4 | O que vai mudar | 26/1: Falta em Casa | 28/1: Dia Redondo, o que mudou |
 
 ## Dia a dia
 
@@ -35,7 +37,7 @@ Os textos estão em `posts/`. As imagens estão em `../pecas/` ou nesta pasta.
 | Seg 25/1 | Story "em construção". Conferir se o plano dos apps ainda é o mesmo. | | `post-em-construcao-1080x1350.png` |
 | **Ter 26/1** | **Post: Falta em Casa e a migração** | `07-falta-em-casa.txt` | `post-falta-em-casa-1080x1350.png` |
 | Qua 27/1 | Story do Falta em Casa. | | `story-falta-em-casa-1080x1920.png` |
-| **Qui 28/1** | **Post: Dia Redondo** | `marketing/linkedin/post.txt`, no repositório `dia-redondo` | `marketing/linkedin/carrossel.pdf`, no repositório `dia-redondo` |
+| **Qui 28/1** | **Post: o que mudou no Dia Redondo com quem testou** | A escrever, com os comentários do post de 28/12. Sem retorno suficiente, pule. | `post-dia-redondo-1080x1350.png` |
 | Sex 29/1 | Story do Dia Redondo. Fechar o mês: anotar os números e escolher os temas de fevereiro. | | `story-dia-redondo-1080x1920.png` |
 
 ## Em dia de post
