@@ -35,7 +35,7 @@ Os textos estão em `posts/`. As imagens estão em `../pecas/` ou nesta pasta.
 | Seg 25/1 | Story "em construção". Conferir se o plano dos apps ainda é o mesmo. | | `post-em-construcao-1080x1350.png` |
 | **Ter 26/1** | **Post: Falta em Casa e a migração** | `07-falta-em-casa.txt` | `post-falta-em-casa-1080x1350.png` |
 | Qua 27/1 | Story do Falta em Casa. | | `story-falta-em-casa-1080x1920.png` |
-| **Qui 28/1** | **Post: Dia Redondo** | kit do Dia Redondo | kit do Dia Redondo |
+| **Qui 28/1** | **Post: Dia Redondo** | `marketing/linkedin/post.txt`, no repositório `dia-redondo` | `marketing/linkedin/carrossel.pdf`, no repositório `dia-redondo` |
 | Sex 29/1 | Story do Dia Redondo. Fechar o mês: anotar os números e escolher os temas de fevereiro. | | `story-dia-redondo-1080x1920.png` |
 
 ## Em dia de post
