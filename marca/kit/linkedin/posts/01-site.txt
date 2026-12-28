@@ -1,0 +1,20 @@
+Coloquei meu site pessoal no ar.
+
+Reuni em um endereço só o que estava espalhado:
+
+Projetos de dados, como o Databricks GenieOps, que trata Genie Spaces como código.
+Quatro apps para o dia a dia: Quem Fica, Mês em Flor, Falta em Casa e Dia Redondo.
+Os casos da palestra que dei na Fatec Taquaritinga.
+Uma oficina de dados de quatro dias, com o material no GitHub.
+
+Um aviso: os apps estão em construção constante. Funcionam e estão abertos para teste, mas telas e recursos ainda mudam.
+
+A próxima mudança grande é deixar mais gente usar os mesmos dados. No Quem Fica, o grupo já usa junto. No Mês em Flor e no Falta em Casa, cada pessoa ainda tem a sua conta. No Dia Redondo não há cadastro: os dados ficam no navegador de quem usa. Para uma casa dividir a mesma lista, por exemplo, preciso mudar o jeito de guardar os dados, e parte dos apps pode ser migrada em breve.
+
+Prefiro mostrar agora e ajustar com quem usa.
+
+vitorhugonascimento.vercel.app
+
+Se você testar algum, me conta: o que falhou ou ficou confuso?
+
+#EngenhariaDeDados #Databricks #Portfolio #DesenvolvimentoWeb

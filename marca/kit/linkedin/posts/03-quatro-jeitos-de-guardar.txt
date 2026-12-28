@@ -1,0 +1,29 @@
+A lista do vôlei se perdia no grupo. A fatura do cartão vinha maior do que eu esperava. Ninguém sabia o que faltava em casa. E o descanso nunca entrava na agenda.
+
+Fiz um app para cada problema. Os quatro seguem em construção, mas já dá para testar no navegador, sem criar conta:
+
+Quem Fica: presença, sorteio com rodízio, placar e Pix da quadra.
+Mês em Flor: em qual fatura cada compra cai e quanto do mês já está comprometido.
+Falta em Casa: meta, lista, estoque e preços do mercado.
+Dia Redondo: até três tarefas, hábitos e um tempo livre com hora marcada.
+
+Trabalho com engenharia de dados, então a parte que mais me interessou foi decidir como guardar tudo. Na nuvem, os quatro usam o mesmo banco, o Firestore, de quatro jeitos:
+
+1. Falta em Casa grava um documento só por pessoa. É o mais simples. O custo: se dois aparelhos mudam ao mesmo tempo, vale a gravação mais recente.
+
+2. Dia Redondo também grava um documento só, mas une item a item. O app compara os dois aparelhos com a última versão em comum e junta as mudanças. Por enquanto, essa sincronização é só da minha conta: para os outros, os dados ficam no navegador.
+
+3. Mês em Flor grava um documento por lançamento, com valores em centavos. Duas compras lançadas em aparelhos diferentes não se atropelam.
+
+4. Quem Fica separa por grupo, por dia e por jogo, porque muita gente grava junto. Quem organiza muda tudo, quem joga só responde por si. Quem garante isso são as regras do banco, não a tela.
+
+Nenhum dos quatro desenhos é o melhor. Cada um serve para uma quantidade de gente mexendo no mesmo dado. Por isso eles podem mudar: para mais pessoas dividirem os mesmos dados no Falta em Casa, por exemplo, um documento só não basta.
+
+Programei com o Claude Code, com testes automáticos rodando a cada pull request.
+
+Os quatro apps e as decisões de cada projeto estão no meu portfólio:
+vitorhugonascimento.vercel.app
+
+Para quem já trabalhou com sincronização offline: em que momento um documento só deixa de bastar?
+
+#EngenhariaDeDados #Firebase #PWA #DesenvolvimentoWeb

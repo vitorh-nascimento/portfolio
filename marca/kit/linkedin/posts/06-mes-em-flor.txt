@@ -1,0 +1,17 @@
+Comprei hoje no cartão. Isso cai na fatura deste mês ou na do próximo?
+
+Depende do dia de fechamento. Com parcelas, a conta se espalha por meses e fica difícil saber quanto ainda sobra.
+
+O Mês em Flor responde isso: mostra em qual fatura cada compra cai e quanto do mês já está comprometido. Não pede a senha do banco, importa arquivos CSV e OFX e tem dados de exemplo para testar sem conta.
+
+Um detalhe de construção: cada valor é guardado em centavos, como número inteiro. Assim, dividir uma compra em parcelas não perde nem cria um centavo no arredondamento.
+
+Está em construção. Hoje cada pessoa tem a sua conta. Está nos planos um casal cuidar das finanças no mesmo lugar.
+
+helian-financas.helianapp.workers.dev
+
+(O endereço ainda usa o nome antigo do app.)
+
+Como você controla as parcelas hoje: planilha, app ou memória?
+
+#React #TypeScript #Firebase #FinancasPessoais
