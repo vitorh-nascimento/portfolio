@@ -114,6 +114,10 @@
   [aria-pressed='true'] .logo-extrato .acento {
     transform: translate(5px, -5px);
   }
+
+  [aria-pressed='true'] .logo-dia-redondo :is(.base, .acento) {
+    transform: rotate(120deg);
+  }
 }
 
 @media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
@@ -131,6 +135,10 @@
 
   article:hover .logo-extrato .acento {
     transform: translate(5px, -5px);
+  }
+
+  article:hover .logo-dia-redondo :is(.base, .acento) {
+    transform: rotate(120deg);
   }
 
   article:hover .logo-controle-de-vida .acento {
