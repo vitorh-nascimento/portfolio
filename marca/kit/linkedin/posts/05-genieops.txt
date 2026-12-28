@@ -1,0 +1,22 @@
+O Genie, do Databricks, responde perguntas de negócio em linguagem natural. Na demonstração, funciona bem. Em produção, cada ajuste feito na tela vira um risco: corrigir uma pergunta pode quebrar outras duas.
+
+O GenieOps trata o Genie Space como código:
+
+1. O Space vira arquivos YAML.
+2. Uma checagem aponta erros e dá uma nota de 0 a 100.
+3. As perguntas de teste rodam de novo e mostram o que melhorou ou piorou.
+4. Um backup é salvo antes de publicar.
+5. O mesmo YAML segue de dev para qa e prod.
+
+Duas decisões do projeto:
+
+O teste compara os resultados, não o texto do SQL. Duas consultas diferentes podem estar certas.
+
+A verificação bloqueia exemplos parecidos demais com as perguntas de teste. Sem isso, a nota sobe sem o Genie ter melhorado.
+
+O código é público, e a explicação completa está no meu site:
+vitorhugonascimento.vercel.app
+
+Como o seu time revisa mudanças em um Genie Space hoje?
+
+#Databricks #Genie #DataOps #EngenhariaDeDados

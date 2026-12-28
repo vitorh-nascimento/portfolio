@@ -16,7 +16,7 @@ Nos logos, `para-fundo-claro` tem o nome em preto e `para-fundo-escuro`, em bran
 
 As fontes trazem os caracteres do português e do inglês. As famílias completas estão no Google Fonts: [Barlow](https://fonts.google.com/specimen/Barlow) e [Barlow Condensed](https://fonts.google.com/specimen/Barlow+Condensed).
 
-O Dia Redondo tem kit próprio, no repositório dele.
+O Dia Redondo também tem kit próprio, no repositório dele, com carrossel e manual.
 
 ## Gerar de novo
 

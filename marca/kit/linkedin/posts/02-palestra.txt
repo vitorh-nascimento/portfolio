@@ -1,0 +1,16 @@
+Uma loja vende a mesma quantidade às 3h da manhã e ao meio-dia. O que está errado?
+
+Esse foi um dos casos da palestra que dei na Fatec Taquaritinga, onde me formei. Os dados eram de uma rede de cookies, um conjunto de exemplo do Databricks.
+
+A resposta: o dado era sintético. Ninguém compra cookie de madrugada no mesmo ritmo do almoço.
+
+Outro caso: no dia 17, as vendas despencaram. Antes de procurar o motivo no negócio, vale olhar a última hora registrada. A carga tinha parado às 11h48. Não era queda, era dado faltando.
+
+Os dois se resolvem com uma consulta SQL simples. O que muda é desconfiar do número antes de explicar o número.
+
+Os casos estão no meu site, e tudo roda no Databricks Free Edition:
+vitorhugonascimento.vercel.app/palestra
+
+Qual foi o dado mais estranho que você já encontrou?
+
+#SQL #Databricks #AnaliseDeDados #EngenhariaDeDados

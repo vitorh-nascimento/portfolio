@@ -1,0 +1,15 @@
+Um app de mercado que só uma pessoa da casa consegue usar está pela metade.
+
+É onde está o Falta em Casa hoje. Ele cuida da meta do mês, da lista, do estoque e dos preços, e fechar a compra já abastece a despensa. Mas cada conta tem a sua lista.
+
+O motivo está no jeito de guardar. Os dados de cada pessoa ficam em um documento só. É simples e funciona bem para quem usa sozinho. Se dois aparelhos gravam ao mesmo tempo, porém, vale a gravação mais recente, e a outra mudança se perde.
+
+Para a casa inteira usar a mesma lista, eu precisaria separar os itens e controlar quem participa. É a migração que estou estudando.
+
+Mostrar o app antes disso é de propósito: quero saber o que as pessoas usam antes de refazer a base.
+
+falta-em-casa.vercel.app
+
+Na sua casa, quem faz a lista e quem vai ao mercado são a mesma pessoa?
+
+#Firebase #Firestore #PWA #ArquiteturaDeSoftware

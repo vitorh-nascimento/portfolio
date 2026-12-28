@@ -1,0 +1,13 @@
+Quem joga toda semana conhece a sequência: lista no grupo, gente que confirma e não vai, time montado na pressa e discussão sobre quem fica na quadra.
+
+O Quem Fica junta isso em um app: presença, sorteio de times com rodízio, placar, ranking e Pix da quadra.
+
+Dá para usar sem conta, no próprio celular. Com login, o grupo inteiro vê a mesma lista ao vivo. Quem organiza muda tudo, quem joga só responde por si.
+
+É o app mais adiantado dos quatro quando o assunto é usar junto. Ainda está em construção: um próximo passo é somar as estatísticas de quem joga em mais de um grupo.
+
+quem-fica-app.vercel.app
+
+Se você organiza um jogo, qual parte dá mais trabalho?
+
+#PWA #Firebase #DesenvolvimentoWeb
