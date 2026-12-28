@@ -111,7 +111,7 @@ const blocos = {
 const desenhoDosDados = (id) => `<svg class="blocos" viewBox="0 0 240 160" fill="${logos[id].fundo}">${blocos[id]}</svg>`;
 const dados = [
   ['extrato', 'Um documento por pessoa', 'Simples. Se dois aparelhos mudam juntos, vale a gravação mais recente.'],
-  ['dia-redondo', 'Um documento, unido item a item', 'Dois aparelhos mudaram? O app junta os dois. Por ora, a nuvem é só da minha conta.'],
+  ['dia-redondo', 'Um documento, unido item a item', 'Dois aparelhos mudaram? O app junta os dois. A conta Google é opcional.'],
   ['helian', 'Um documento por lançamento', 'Duas compras lançadas em aparelhos diferentes não se atropelam.'],
   ['quem-fica', 'Documentos por grupo, dia e jogo', 'Muita gente grava ao mesmo tempo, cada um com a sua permissão.'],
 ];
@@ -128,7 +128,7 @@ const etapas = [
   ['quem-fica', 'O grupo já usa junto, com login.', 'Somar as estatísticas de uma pessoa em vários grupos.'],
   ['helian', 'Cada pessoa tem a sua conta.', 'Um casal cuidar das contas no mesmo lugar.'],
   ['extrato', 'Cada pessoa tem a sua lista.', 'A casa inteira usar a mesma lista.'],
-  ['dia-redondo', 'Sem cadastro, só no navegador.', 'Abrir a nuvem para outras contas.'],
+  ['dia-redondo', 'Uso pessoal, com conta opcional.', 'Ouvir quem usa para escolher a próxima mudança.'],
 ];
 const emConstrucao = peca('#f5f3ee', `<h2 style="font-size:96px">Em construção constante</h2>
   <div class="etapas">${etapas.map(([id, hoje, estudo]) => `<div>${simbolo(id)}<div><h3>${logos[id].nome}</h3><p><b>Hoje</b>${hoje}</p><p><b>Em estudo</b>${estudo}</p></div></div>`).join('')}</div>

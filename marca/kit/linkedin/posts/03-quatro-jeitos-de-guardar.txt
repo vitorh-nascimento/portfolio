@@ -11,7 +11,7 @@ Trabalho com engenharia de dados, então a parte que mais me interessou foi deci
 
 1. Falta em Casa grava um documento só por pessoa. É o mais simples. O custo: se dois aparelhos mudam ao mesmo tempo, vale a gravação mais recente.
 
-2. Dia Redondo também grava um documento só, mas une item a item. O app compara os dois aparelhos com a última versão em comum e junta as mudanças. Por enquanto, essa sincronização é só da minha conta: para os outros, os dados ficam no navegador.
+2. Dia Redondo também grava um documento só, mas une item a item. O app compara os dois aparelhos com a última versão em comum e junta as mudanças. A conta é opcional: quem entra com o Google sincroniza os aparelhos. Sem ela, os dados ficam só no navegador.
 
 3. Mês em Flor grava um documento por lançamento, com valores em centavos. Duas compras lançadas em aparelhos diferentes não se atropelam.
 
