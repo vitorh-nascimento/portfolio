@@ -53,7 +53,7 @@ export const diaRedondo: Projeto = {
     itens: [
       { nome: { pt: 'Sem sequência que zera', en: 'No streak to lose' }, texto: { pt: 'XP e níveis só somam. Falhar um dia não tira o que já foi feito.', en: 'XP and levels only go up. Missing a day does not take away what you did.' } },
       { nome: { pt: 'Dado de saúde só com aceite', en: 'Health data only with consent' }, texto: { pt: 'Sono, água e humor ficam desligados até a pessoa concordar.', en: 'Sleep, water and mood stay off until the person agrees.' } },
-      { nome: { pt: 'Sem cadastro', en: 'No sign-up' }, texto: { pt: 'Os dados ficam no navegador, e o app funciona sem internet. A sincronização na nuvem, por enquanto, é só da minha conta.', en: 'Data stays in the browser, and the app works offline. For now, cloud sync is only for my own account.' } },
+      { nome: { pt: 'Conta opcional', en: 'Optional account' }, texto: { pt: 'Os dados ficam no navegador, e o app funciona sem internet. Quem quiser sincronizar entra com o Google, e os dados de saúde e humor sobem criptografados com uma senha da própria pessoa.', en: 'Data stays in the browser, and the app works offline. To sync, sign in with Google. Health and mood data is uploaded encrypted with a password only you know.' } },
       { nome: { pt: 'Sem inteligência artificial', en: 'No artificial intelligence' }, texto: { pt: 'Os conselhos são contas simples, feitas no próprio aparelho.', en: 'The advice comes from simple math, done on the device itself.' } },
     ],
   },
