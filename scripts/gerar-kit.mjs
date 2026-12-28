@@ -53,7 +53,7 @@ const apps = {
     frase: 'O dia fecha com descanso',
     texto: 'Uma tarefa, um cuidado e um tempo livre com hora marcada. Falhar um dia não zera nada.',
     pontos: ['Funciona sem cadastro, no navegador', 'Até três tarefas em foco por dia', 'Dado de saúde só entra com aceite'],
-    url: 'dia-redondo.vercel.app',
+    url: 'dia-redondo.web.app',
     telas: ['dr-hoje', 'dr-tarefas'],
   },
 };
