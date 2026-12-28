@@ -66,13 +66,22 @@ async function conferir(contexto, endereco, caminho, tema) {
   for (const largura of larguras) {
     await pagina.setViewportSize({ width: largura, height: 800 });
     if (largura === larguras[0]) await pagina.goto(endereco + caminho);
-    const { sobra, borradas } = await pagina.evaluate(async (tamanhos) => {
+    const { sobra, borradas, quebradas } = await pagina.evaluate(async (tamanhos) => {
       const imagens = [...document.images];
       for (const imagem of imagens) imagem.loading = 'eager';
-      await Promise.all([document.fonts.ready, ...imagens.map((i) => i.decode())]);
+      // decode() também falha quando a nova largura troca o arquivo no meio da leitura. Tenta por até 5 s antes de reprovar.
+      const quebradas = [];
+      const carregar = async (imagem) => {
+        for (let i = 0; i < 50; i++) {
+          if (await imagem.decode().then(() => true, () => false)) return;
+          await new Promise((r) => setTimeout(r, 100));
+        }
+        quebradas.push(imagem);
+      };
+      await Promise.all([document.fonts.ready, ...imagens.map(carregar)]);
       const medir = () => {
         const borradas = [];
-        for (const imagem of imagens) {
+        for (const imagem of imagens.filter((i) => !quebradas.includes(i))) {
           const [larguraReal, alturaReal] = tamanhos[decodeURI(new URL(imagem.currentSrc).pathname)];
           const { width, height } = imagem.getBoundingClientRect();
           const escala = Math.max(width / larguraReal, height / alturaReal);
@@ -86,9 +95,10 @@ async function conferir(contexto, endereco, caminho, tema) {
         await new Promise((r) => setTimeout(r, 100));
         borradas = medir();
       }
-      return { sobra: document.documentElement.scrollWidth - innerWidth, borradas };
+      return { sobra: document.documentElement.scrollWidth - innerWidth, borradas, quebradas: quebradas.map((i) => (i.currentSrc || i.src).split('/').pop()) };
     }, tamanhos);
     if (sobra > 0) problemas.push(`${onde(largura)}: rolagem lateral de ${sobra}px`);
+    if (quebradas.length) problemas.push(`${onde(largura)}: imagem não abre ${quebradas.join(', ')}`);
     if (borradas.length) problemas.push(`${onde(largura)}: imagem sem nitidez ${borradas.join(', ')}`);
     if (!pasta && largura !== 768) {
       const { violations } = await new AxeBuilder({ page: pagina }).analyze();
