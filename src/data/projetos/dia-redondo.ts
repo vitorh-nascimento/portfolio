@@ -21,7 +21,7 @@ export const diaRedondo: Projeto = {
     acao: { pt: 'Ver detalhes', en: 'See details' },
   },
   resumo: { pt: 'Um app de rotina em que o dia fecha com uma coisa feita, um cuidado e um tempo livre.', en: 'A routine app where the day is complete with one thing done, one act of care and some free time.' },
-  links: [{ rotulo: { pt: 'Abrir o app', en: 'Open the app' }, url: 'https://dia-redondo.vercel.app' }],
+  links: [{ rotulo: { pt: 'Abrir o app', en: 'Open the app' }, url: 'https://dia-redondo.web.app' }],
   capa: {
     tipo: 'celulares',
     cor: 'coral',
