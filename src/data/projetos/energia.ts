@@ -1,5 +1,5 @@
 import { igual } from '../../lib/i18n';
-import type { Projeto } from '../tipos';
+import type { Imagem, Projeto } from '../tipos';
 
 /** Trecho de Notebooks/3_Gold/3_1_Gold_Dimension_Country.py, copiado sem mudança. */
 const merge = `spark.sql(f"""
@@ -16,6 +16,14 @@ const merge = `spark.sql(f"""
             VALUES (src.CountryName, src.CountryNamePT, src.CountryIsoCode, src.CountryRowHash)
 """).display()`;
 
+const dashboard: Imagem = {
+  img: 'energia',
+  alt: {
+    pt: 'Dashboard Energia no mundo: em 2024, 30,81 mil TWh de eletricidade gerada, 32% renovável e 472 g de CO2e por kWh, com a evolução por fonte desde 2000',
+    en: 'World energy dashboard, in Portuguese: about 30,810 TWh of electricity generated in 2024, 32% renewable and 472 g of CO2e per kWh, with the trend by source since 2000',
+  },
+};
+
 export const energia: Projeto = {
   id: 'energia',
   area: 'dados',
@@ -27,18 +35,18 @@ export const energia: Projeto = {
     cor: 'coral',
     textos: [{ pt: 'Leva os dados públicos do Our World in Data até um dashboard e um Genie Space, sem contar o mesmo dado duas vezes.', en: 'Takes public data from Our World in Data to a dashboard and a Genie Space, without counting anything twice.' }],
     visual: {
-      tipo: 'lista',
-      itens: [
-        { nome: igual('Bronze'), texto: { pt: 'O arquivo original, com data de carga', en: 'The original file, with its load date' } },
-        { nome: igual('Silver'), texto: { pt: 'Tipos definidos e só países com código ISO', en: 'Typed columns, and only countries with ISO codes' } },
-        { nome: igual('Gold'), texto: { pt: '220 países e 17.480 linhas, uma por país e ano', en: '220 countries and 17,480 rows, one per country and year' } },
-      ],
+      tipo: 'tela',
+      ...dashboard,
     },
     acao: { pt: 'Seguir o caminho do dado', en: 'Follow the data' },
   },
   resumo: { pt: 'Um pipeline no Databricks que leva os dados públicos de energia do Our World in Data até um dashboard e um Genie Space.', en: 'A Databricks pipeline that takes public energy data from Our World in Data to a dashboard and a Genie Space.' },
   links: [{ rotulo: { pt: 'Ver código no GitHub', en: 'See the code on GitHub' }, url: 'https://github.com/vitorh-nascimento/Energy-Our-World-in-Data' }],
-  capa: { tipo: 'codigo', cor: 'coral', codigo: merge, rotulo: { pt: 'Trecho do código que atualiza a dimensão de países na camada Gold', en: 'Code excerpt that updates the country dimension in the Gold layer' } },
+  capa: {
+    tipo: 'tela',
+    cor: 'coral',
+    ...dashboard,
+  },
   contexto: {
     titulo: { pt: 'O problema', en: 'The problem' },
     paragrafos: [
@@ -59,6 +67,7 @@ export const energia: Projeto = {
       { nome: igual('Metric view'), texto: { pt: 'Define as medidas em um lugar só. O dashboard e o Genie Space leem dela.', en: 'Defines the measures in one place. The dashboard and the Genie Space both read from it.' } },
     ],
   },
+  extra: { tipo: 'codigo', cor: 'coral', codigo: merge, rotulo: { pt: 'Trecho do código que atualiza a dimensão de países na camada Gold', en: 'Code excerpt that updates the country dimension in the Gold layer' } },
   decisoes: {
     titulo: { pt: 'Decisões e limites', en: 'Decisions and limits' },
     itens: [
