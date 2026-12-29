@@ -247,7 +247,7 @@ const manual = [
   pagina('A assinatura acompanha o aplicativo', `<ul class="ass-lista"><li><div>${letras}</div><h3>Padrão</h3><p>Nos logos e no site.</p></li><li><div>${await assinatura('placar')}</div><h3>Quem Fica</h3><p>Três caixas, como um placar.</p></li>
     <li><div>${await assinatura('italica')}</div><h3>Falta em Casa</h3><p>Itálico, como o título do app.</p></li><li><div>${await assinatura('minusculas')}</div><h3>Dia Redondo</h3><p>Minúsculas, com a curva do círculo.</p></li><li><div>${await assinatura('traco')}</div><h3>Vida Anotada</h3><p>Traço contínuo de anotação.</p></li></ul>
     <p class="nota">Dentro da tela do app, use a versão dele. Fora dela, em post, ficha ou loja, use a padrão.</p>`),
-  pagina('Como a marca fala', `<div class="voz"><div><h3>Assim</h3><p>Saiba hoje em qual fatura a compra cai.</p><p>Funciona sem conta, no próprio celular.</p><p>A camada Gold está em andamento.</p></div>
+  pagina('Como a marca fala', `<div class="voz"><div><h3>Assim</h3><p>Saiba hoje em qual fatura a compra cai.</p><p>Funciona sem conta, no próprio celular.</p><p>2025 está incompleto, por isso o ranking usa 2024.</p></div>
     <div><h3>Assim não</h3><p>Revolucione sua vida financeira.</p><p>Solução inovadora e completa.</p><p>O melhor app do mercado.</p></div></div>
     <p class="nota">Frase curta, problema concreto e nada que não dê para mostrar. Projeto incompleto é dito como incompleto. Telas usam sempre dados inventados.</p>`),
 ];
