@@ -58,6 +58,8 @@ O GitHub recusa push direto na `main` e só libera a junção com a CI verde. O 
 
 A página do projeto, o cartão no início, o rodapé e o currículo saem do mesmo arquivo. Com `publicado: false`, o projeto some de todos esses lugares.
 
+A seção Próximos projetos sai de `src/data/proximos.ts`. Quando um deles ficar pronto, siga os passos acima e tire o item dessa lista. Com a lista vazia, a seção some.
+
 Para uma certificação nova, basta um item em `src/data/certificacoes.ts`.
 
 ## Publicar na Vercel

@@ -4,12 +4,14 @@ import CabecalhoDeSecao from '../components/CabecalhoDeSecao.astro';
 import CartaoDeApp from '../components/CartaoDeApp.astro';
 import Foto from '../components/Foto.astro';
 import GradeDeDados from '../components/GradeDeDados.astro';
+import ListaDeProximos from '../components/ListaDeProximos.astro';
 import Vitrine from '../components/Vitrine.astro';
 import { certificacoes } from '../data/certificacoes';
 import { nome } from '../data/contato';
 import { chamadaDaPalestra as palestra, oficina, palestra as caso } from '../data/ensino';
 import { formacao } from '../data/formacao';
 import { projetosDaArea } from '../data/projetos';
+import { proximos } from '../data/proximos';
 import { certs, curriculo, ingles, inicio, secoes } from '../data/textos';
 import Base from '../layouts/Base.astro';
 import type { Idioma } from '../lib/i18n';
@@ -48,6 +50,15 @@ const [material] = caso.links;
       <section class="largura secao sem-topo" id="ciencia">
         <CabecalhoDeSecao titulo={secoes.ciencia.titulo[idioma]} resumo={secoes.ciencia.resumo[idioma]} />
         <GradeDeDados projetos={ciencia} idioma={idioma} />
+      </section>
+    )
+  }
+
+  {
+    proximos.length > 0 && (
+      <section class="largura secao sem-topo" id="proximos">
+        <CabecalhoDeSecao titulo={secoes.proximos.titulo[idioma]} resumo={secoes.proximos.resumo[idioma]} />
+        <ListaDeProximos idioma={idioma} />
       </section>
     )
   }

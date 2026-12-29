@@ -1,0 +1,63 @@
+---
+import { proximos } from '../data/proximos';
+import type { Idioma } from '../lib/i18n';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+---
+
+<ol>
+  {
+    proximos.map((projeto) => (
+      <li data-sobe>
+        <h3>{projeto.nome[idioma]}</h3>
+        <div>
+          <p class="pergunta">{projeto.pergunta[idioma]}</p>
+          <p>{projeto.plano[idioma]}</p>
+          <p class="detalhe">{projeto.tecnologias[idioma]}</p>
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  ol {
+    border-top: 1px solid var(--linha);
+  }
+
+  li {
+    display: grid;
+    gap: 1rem;
+    padding: clamp(1.5rem, 3vw, 2.25rem) 0;
+    border-bottom: 1px solid var(--linha);
+  }
+
+  p {
+    max-width: 38rem;
+    color: var(--tinta-2);
+  }
+
+  p + p {
+    margin-top: 0.6rem;
+  }
+
+  .pergunta {
+    color: var(--tinta);
+    font-weight: 600;
+  }
+
+  .detalhe {
+    color: var(--apagada);
+  }
+
+  @media (min-width: 860px) {
+    li {
+      grid-template-columns: 1.15fr 1fr;
+      gap: 3rem;
+    }
+  }
+</style>
