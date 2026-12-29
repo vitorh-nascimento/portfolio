@@ -19,6 +19,8 @@ Os números saem do Energia no mundo, meu pipeline no Databricks com dados públ
 
 Também medi as respostas do Genie, com 41 perguntas e 41 variações. Na primeira rodada, ele acertou 78 de 82. Os erros mostraram o que faltava nas instruções. Depois dos ajustes, com as mesmas perguntas, acertou todas.
 
+Só que acertar perguntas já conhecidas prova pouco. Testei outras 24, cada uma duas vezes: 44 de 48 certas. Em uma delas, respondeu a soma de dez anos como se fosse a média. Ajustei de novo e testei com mais 24 perguntas novas: 47 de 48. Ele ainda erra quando pergunto quanto o Brasil gerou "este ano".
+
 Código:
 github.com/vitorh-nascimento/Energy-Our-World-in-Data
 
