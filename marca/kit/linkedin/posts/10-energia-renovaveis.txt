@@ -1,24 +1,25 @@
 Em 2000, a Alemanha gerava 6% da eletricidade com fontes renováveis. Em 2025, 59%.
 
-No mesmo período:
+Mas eletricidade é só uma parte da energia. Quando entram transporte e calor, a parte renovável da Alemanha cai para 15%.
 
-Brasil: de 90% para 87%
-China: de 17% para 37%
-Estados Unidos: de 9% para 26%
+Em 2025, eletricidade e energia total:
 
-O Brasil já partiu de cima, e a conta inclui as hidrelétricas. No caminho, caiu até 73%, em 2014, e voltou.
+Brasil: 87% e 36%
+Alemanha: 59% e 15%
+China: 37% e 9%
+Estados Unidos: 26% e 7%
 
-Os números saem do Energia no mundo, meu pipeline no Databricks com dados públicos. Três escolhas por trás deles:
+Outros dois números que me fizeram olhar de novo:
 
-1. Definir a porcentagem uma vez só, em uma metric view: soma da geração renovável dividida pela soma da geração total. O dashboard e o Genie usam a mesma conta.
+A parte fóssil da energia total da Alemanha era 86% em 2000. Em 2025, 85%. A renovável cresceu, mas a nuclear foi de 13% para zero. Em quantidade, a energia fóssil caiu 30%, porque o país passou a usar menos energia.
 
-2. Conferir as colunas do arquivo antes de gravar. Se a fonte mudar um nome, o job para e diz qual coluna sumiu.
+No mundo, a parte fóssil da eletricidade caiu de 65% para 59% entre 2000 e 2024. A quantidade gerada com carvão, gás e óleo subiu 85%, porque a geração total dobrou.
 
-3. Comparar cada linha por um hash. O MERGE só altera o que mudou: rodei o job duas vezes seguidas e a segunda não alterou nenhuma das 17.480 linhas de fatos.
+Os números saem do Energia no mundo, meu pipeline no Databricks com dados públicos. Cada percentual é definido uma vez só, em uma metric view: soma dividida por soma, nunca média de percentuais. O dashboard e o Genie usam a mesma conta.
 
-A segunda escolha tem motivo: em dezembro o repositório da fonte foi arquivado, e a versão nova trocou os nomes das colunas. O pipeline já usa a versão nova.
+Também medi as respostas do Genie, com 41 perguntas e 41 variações. Na primeira rodada, ele acertou 78 de 82. Os erros mostraram o que faltava nas instruções. Depois dos ajustes, com as mesmas perguntas, acertou todas.
 
-Código e consulta:
+Código:
 github.com/vitorh-nascimento/Energy-Our-World-in-Data
 
 Fonte: Our World in Data (CC BY 4.0), com dados de Ember e Energy Institute.

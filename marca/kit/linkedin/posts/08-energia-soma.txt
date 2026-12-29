@@ -15,9 +15,9 @@ No Energia no mundo, meu pipeline no Databricks, tratei isso por camadas:
 1. A Bronze guarda o CSV original, tudo como texto, com data, lote e origem da carga.
 2. A Silver define os tipos e fica só com países que têm código ISO.
 3. A Gold separa a dimensão de países da tabela de fatos: 17.480 linhas, 220 países.
-4. Uma checagem testa 12 regras. Uma delas compara a soma dos países com a linha "World", de 2000 a 2024. Se a diferença passar de 1%, o job para com erro.
+4. Uma checagem testa 17 regras. Duas delas comparam a soma dos países com a linha "World", de 2000 a 2024: uma para a eletricidade, outra para a energia total. Se a diferença passar de 1%, o job para com erro.
 
-O filtro tem um custo: o Kosovo não tem código ISO na fonte e fica de fora.
+O filtro tem um custo: o Kosovo não tem código ISO na fonte e fica de fora. Países que deixaram de existir, como a URSS, também.
 
 As contas ficam em uma metric view, que alimenta o dashboard e um Genie Space. Assim, a parte renovável tem uma conta só nos dois.
 
