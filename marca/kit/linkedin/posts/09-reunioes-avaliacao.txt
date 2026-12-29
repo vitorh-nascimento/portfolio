@@ -1,0 +1,26 @@
+Um modelo de IA leu 18 transcrições de reunião e devolveu decisões, pendências e tarefas. Como saber se ele acertou?
+
+Escrevi o gabarito de 6 delas à mão e comparei item por item:
+
+Tarefas: 18 de 18, com responsável e prazo certos.
+Pendências: 12 de 12.
+Decisões: 11 de 12, e 3 que não estavam no gabarito.
+
+A média geral esconde o problema: o F1 fica em 95%, mas nas decisões cai para 85%. Tarefa tem dono e prazo. Decisão, muitas vezes, parece só uma opinião dita com firmeza.
+
+O caminho dos dados no Databricks:
+
+1. Bronze: lê os arquivos .vtt, .srt e .txt conforme chegam.
+2. Silver: limpa o texto e separa os falantes com regras, sem IA.
+3. Gold: a função ai_query extrai os itens em um JSON com formato fixo. As 18 respostas vieram válidas.
+
+Custo medido: US$ 0,0022 por reunião, com o Llama 3.3 70B.
+
+O limite do teste: as reuniões são fictícias e curtas, e 6 é um gabarito pequeno. Serve para comparar versões do prompt, não para prometer 95% em uma reunião real.
+
+Isso faz parte do Meeting & Video Intelligence, que também roda inteiro no computador, sem o Databricks. O código e o relatório da avaliação são públicos:
+github.com/vitorh-nascimento/meeting-video-intelligence
+
+Como você mede a qualidade do que a IA extrai de texto?
+
+#Databricks #EngenhariaDeDados #IA #LLM

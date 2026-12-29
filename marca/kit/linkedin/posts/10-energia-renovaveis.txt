@@ -1,0 +1,28 @@
+Em 2000, a Alemanha gerava 6% da eletricidade com fontes renováveis. Em 2025, 59%.
+
+No mesmo período:
+
+Brasil: de 90% para 87%
+China: de 17% para 37%
+Estados Unidos: de 9% para 26%
+
+O Brasil já partiu de cima, e a conta inclui as hidrelétricas. No caminho, caiu até 73%, em 2014, e voltou.
+
+Os números saem do Energia no mundo, meu pipeline no Databricks com dados públicos. Três escolhas por trás deles:
+
+1. Definir a porcentagem uma vez só, em uma metric view: soma da geração renovável dividida pela soma da geração total. O dashboard e o Genie usam a mesma conta.
+
+2. Conferir as colunas do arquivo antes de gravar. Se a fonte mudar um nome, o job para e diz qual coluna sumiu.
+
+3. Comparar cada linha por um hash. O MERGE só altera o que mudou: rodei o job duas vezes seguidas e a segunda não alterou nenhuma das 17.480 linhas de fatos.
+
+A segunda escolha tem motivo: em dezembro o repositório da fonte foi arquivado, e a versão nova trocou os nomes das colunas. O pipeline já usa a versão nova.
+
+Código e consulta:
+github.com/vitorh-nascimento/Energy-Our-World-in-Data
+
+Fonte: Our World in Data (CC BY 4.0), com dados de Ember e Energy Institute.
+
+Que país você colocaria nesse gráfico?
+
+#EngenhariaDeDados #Databricks #Energia #DadosAbertos
