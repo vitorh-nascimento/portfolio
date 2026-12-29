@@ -26,6 +26,14 @@ export type Midia =
   | ({ tipo: 'foto' } & Imagem)
   | { tipo: 'codigo'; cor: Cor; codigo: string; rotulo: Texto };
 
+/** Barras em pares, em porcentagem: cada linha compara as duas séries. */
+export interface Comparacao {
+  titulo: Texto;
+  cor: Cor;
+  series: [Texto, Texto];
+  linhas: { nome: Texto; valores: [number, number] }[];
+}
+
 /** Conteúdo de uma página detalhada. Serve para os projetos e para a palestra. */
 export interface Caso {
   nome: Texto;
@@ -35,6 +43,8 @@ export interface Caso {
   capa: Midia;
   notaDaCapa?: Texto;
   contexto: { titulo: Texto; paragrafos: Texto[] };
+  /** O que os dados mostram. Só para projetos com análise. */
+  achados?: { titulo: Texto; grafico: Comparacao; itens: Item[] };
   passos: { titulo: Texto; cor: Cor; itens: Item[] };
   extra?: Midia;
   decisoes: { titulo: Texto; itens: Item[] };

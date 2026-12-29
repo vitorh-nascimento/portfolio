@@ -1,6 +1,7 @@
 ---
 import Abertura from '../components/Abertura.astro';
 import Botao from '../components/Botao.astro';
+import Comparacao from '../components/Comparacao.astro';
 import Continue from '../components/Continue.astro';
 import Midia from '../components/Midia.astro';
 import type { Caso } from '../data/tipos';
@@ -44,6 +45,23 @@ const { idioma, caso, logo, rota, voltar, proximo } = Astro.props;
         {caso.contexto.paragrafos.map((paragrafo) => <p>{paragrafo[idioma]}</p>)}
       </div>
     </section>
+
+    {
+      caso.achados && (
+        <section class="decisoes achados">
+          <h2>{caso.achados.titulo[idioma]}</h2>
+          <Comparacao grafico={caso.achados.grafico} idioma={idioma} />
+          <dl data-sequencia>
+            {caso.achados.itens.map((achado) => (
+              <div>
+                <dt>{achado.nome[idioma]}</dt>
+                <dd>{achado.texto[idioma]}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )
+    }
 
     <section class="passos">
       <h2>{caso.passos.titulo[idioma]}</h2>
@@ -131,6 +149,14 @@ const { idioma, caso, logo, rota, voltar, proximo } = Astro.props;
 
   .decisoes {
     padding-block: clamp(3rem, 6vw, 5rem);
+  }
+
+  .achados {
+    padding-top: 0;
+  }
+
+  .achados h2 {
+    margin-bottom: 2rem;
   }
 
   dl {

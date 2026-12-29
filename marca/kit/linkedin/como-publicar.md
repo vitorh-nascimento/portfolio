@@ -32,3 +32,4 @@ Os textos falam em primeira pessoa. Ajuste o que não for verdade:
 - `07-falta-em-casa.txt`: "é de propósito: quero saber o que as pessoas usam antes de refazer a base".
 - `09-reunioes-avaliacao.txt`: "Escrevi o gabarito de 6 delas à mão" e a explicação sobre decisões que parecem opinião.
 - `08-energia-soma.txt`: a soma foi calculada em 29/12/2026 na tabela Bronze do projeto.
+- `10-energia-renovaveis.txt`: "Outros dois números que me fizeram olhar de novo".
