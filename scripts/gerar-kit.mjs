@@ -136,7 +136,7 @@ const emConstrucao = peca('#f5f3ee', `<h2 style="font-size:96px">Em construção
 
 const carrosselSite = [
   siteNoAr(),
-  peca('#c9dcef', `<h2>Projetos de dados</h2><ul class="lista"><li><b>Databricks GenieOps</b>Genie Spaces tratados como código</li><li><b>Meeting &amp; Video Intelligence</b>Decisões e pendências de gravações</li><li><b>Energia no mundo</b>Pipeline em camadas, com a Gold em andamento</li></ul>${larga('genie')}`),
+  peca('#c9dcef', `<h2>Projetos de dados</h2><ul class="lista"><li><b>Databricks GenieOps</b>Genie Spaces tratados como código</li><li><b>Meeting &amp; Video Intelligence</b>Decisões e pendências de gravações</li><li><b>Energia no mundo</b>Do arquivo público ao dashboard e ao Genie</li></ul>${larga('genie')}`),
   familia(),
   emConstrucao,
   peca('#ecdcb4', `<h2>Palestra e oficina de dados</h2><p>Os casos da palestra na Fatec Taquaritinga e o material de uma oficina de quatro dias, no GitHub.</p><div class="foto">${T.talk}</div>`),
@@ -158,6 +158,48 @@ const carrossel = [
 const cssCarrossel = `.dados{margin-top:44px;display:grid;gap:26px}.dados>div{display:grid;grid-template-columns:220px 1fr;gap:44px;align-items:center;border-top:3px solid ${preto};padding-top:28px}
   .blocos{width:220px}.dados h3{font-size:50px}.dados p{font-size:31px;margin-top:10px}.dados small{display:block;font-size:28px;font-weight:600;margin-top:10px}
   .fecho ul{margin-top:64px;display:grid;gap:28px}.fecho li{display:flex;align-items:center;gap:36px;font:600 76px/1 T}.fecho li svg{width:116px}.s .url{position:absolute;bottom:84px;font-size:50px;font-weight:600;max-width:none}`;
+
+// ---------- posts de dados ----------
+
+const fonteEnergia = 'Fonte: Our World in Data (CC BY 4.0), arquivo baixado em 29/12/2026, com dados de Ember e Energy Institute.';
+const barras = (itens) => {
+  const maior = Math.max(...itens.map(([, valor]) => valor));
+  return `<div class="barras">${itens.map(([nome, valor, rotulo]) => `<div><p><span>${nome}</span><b>${rotulo}</b></p><i style="width:${(valor / maior) * 100}%"></i></div>`).join('')}</div>`;
+};
+/** Geração de eletricidade em 2024, em TWh. */
+const energiaSoma = peca('#ecdcb4', `${autor}<h1>A soma deu 8 vezes o mundo</h1><p>Eletricidade gerada em 2024, na mesma base pública.</p>
+  ${barras([['Todas as linhas somadas', 248902, '248.902 TWh'], ['Linha “World”', 30930, '30.930 TWh'], ['Só países com código ISO', 30813, '30.813 TWh']])}<p class="fonte">${fonteEnergia}</p>`);
+
+/** Acertos da extração contra o gabarito, do relatório em databricks/eval no repositório do projeto. */
+const reunioes = peca('#c9dcef', `${autor}<h1>A IA leu a reunião. Acertou?</h1><p>Itens extraídos, comparados com um gabarito escrito à mão.</p>
+  <div class="placar">${[['Tarefas', '18 de 18', ''], ['Pendências', '12 de 12', ''], ['Decisões', '11 de 12', 'e 3 fora do gabarito']].map(([nome, acertos, extra]) => `<div><h3>${nome}</h3><b>${acertos}</b><small>${extra}</small></div>`).join('')}</div>
+  <p class="fonte">Seis transcrições fictícias. Llama 3.3 70B no Databricks, em novembro de 2026.</p>`);
+
+/** Parte renovável da eletricidade gerada, em %, de 2000 a 2025. */
+const renovaveis = {
+  Brasil: [89.5, 84.3, 85.7, 87.2, 86.0, 87.1, 86.8, 88.2, 84.3, 89.0, 84.8, 87.2, 82.6, 76.8, 73.3, 74.2, 80.5, 79.2, 82.4, 81.4, 83.2, 77.4, 87.7, 89.0, 87.3, 86.6],
+  Alemanha: [6.2, 6.5, 7.6, 7.8, 9.5, 10.3, 11.5, 14.2, 14.9, 16.3, 16.9, 20.6, 23.1, 24.1, 26.2, 29.4, 29.5, 33.5, 35.3, 40.2, 44.4, 40.2, 44.4, 54.7, 58.6, 59.1],
+  China: [16.6, 19.0, 17.6, 15.0, 16.2, 16.2, 15.6, 15.3, 19.0, 17.9, 18.7, 16.8, 20.0, 20.1, 22.2, 24.0, 24.8, 25.2, 25.6, 26.8, 28.1, 28.7, 30.2, 30.6, 33.7, 37.0],
+  'Estados Unidos': [9.2, 7.5, 8.7, 9.0, 8.7, 8.7, 9.4, 8.4, 9.2, 10.5, 10.3, 12.5, 12.2, 12.8, 13.4, 13.6, 15.3, 17.5, 17.4, 18.3, 20.3, 20.7, 22.4, 22.7, 24.1, 25.6],
+};
+const graficoDeRenovaveis = () => {
+  const x = (i) => 60 + i * 23.2;
+  const y = (v) => 440 - v * 4.2;
+  const grade = [0, 25, 50, 75, 100].map((v) => `<path d="M60 ${y(v)}H640" stroke="${preto}" stroke-opacity=".22" stroke-width="2"/><text x="44" y="${y(v) + 9}" text-anchor="end">${v}</text>`).join('');
+  const linhas = Object.entries(renovaveis).map(([pais, valores]) => {
+    const forte = pais === 'Alemanha';
+    const fim = valores.at(-1);
+    return `<path d="M${valores.map((v, i) => `${x(i)} ${y(v)}`).join('L')}" fill="none" stroke="${forte ? '#a8321a' : preto}" stroke-width="${forte ? 10 : 5}" stroke-linejoin="round" stroke-linecap="round"/>
+      <text class="pais" x="656" y="${y(fim) + 10}"${forte ? ' fill="#a8321a"' : ''}>${pais} ${Math.round(fim)}%</text>`;
+  });
+  return `<svg class="grafico" viewBox="0 0 930 490">${grade}${[2000, 2005, 2010, 2015, 2020, 2025].map((ano) => `<text x="${x(ano - 2000)}" y="482" text-anchor="middle">${ano}</text>`).join('')}${linhas.join('')}</svg>`;
+};
+const energiaRenovaveis = peca('#c2dbc8', `${autor}<h1>Alemanha: de 6% a 59%</h1><p>Parte da eletricidade gerada por fontes renováveis.</p>${graficoDeRenovaveis()}<p class="fonte">${fonteEnergia}</p>`);
+
+const cssDados = `.s .fonte{position:absolute;left:84px;right:84px;bottom:56px;margin:0;font-size:26px;max-width:none}
+  .barras{margin-top:56px;display:grid;gap:36px}.barras p{display:flex;justify-content:space-between;align-items:baseline;margin:0;max-width:none}.barras b{font:600 64px/1 T}.barras i{display:block;height:64px;margin-top:14px;background:${preto}}
+  .placar{margin-top:56px}.placar>div{display:grid;grid-template-columns:1fr auto;align-items:baseline;border-top:3px solid ${preto};padding:22px 0 26px}.placar h3{font-size:60px}.placar b{font:600 100px/1 T;text-align:right}.placar small{grid-column:2;text-align:right;font-size:36px;font-weight:600}.placar small:empty{display:none}
+  .grafico{width:930px;margin-top:40px;font:500 26px B}.grafico .pais{font:600 34px T}`;
 
 // ---------- capa do LinkedIn, cartão e ficha ----------
 
@@ -241,7 +283,7 @@ try {
     await abrir(css, corpo);
     await pg.pdf({ path: `${kit}/${nome}.pdf`, preferCSSPageSize: true, printBackground: true });
   };
-  const social = cssSocial + cssFamilia + cssCarrossel + cssSite;
+  const social = cssSocial + cssFamilia + cssCarrossel + cssSite + cssDados;
 
   await png('pecas/post-familia-1080x1350', 1080, 1350, social, familia());
   await png('pecas/story-familia-1080x1920', 1080, 1920, social, familia('story'));
@@ -250,6 +292,9 @@ try {
   await png('pecas/post-em-construcao-1080x1350', 1080, 1350, social, emConstrucao);
   await png('pecas/post-genieops-1080x1350', 1080, 1350, social, genieOps);
   await png('pecas/post-palestra-1080x1350', 1080, 1350, social, palestra);
+  await png('pecas/post-energia-soma-1080x1350', 1080, 1350, social, energiaSoma);
+  await png('pecas/post-reunioes-1080x1350', 1080, 1350, social, reunioes);
+  await png('pecas/post-energia-renovaveis-1080x1350', 1080, 1350, social, energiaRenovaveis);
   // A capa sai no dobro do tamanho mínimo do LinkedIn (1584x396), para o texto das telas ficar nítido.
   const capas = { '': ['Dados em que você<br>pode confiar.', 'Engenheiro de dados e mentor técnico'], '-en': ['Data you<br>can trust.', 'Data engineer and technical mentor'] };
   const pgCapa = await navegador.newPage({ viewport: { width: 1584, height: 396 }, deviceScaleFactor: 2 });

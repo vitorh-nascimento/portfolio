@@ -1,0 +1,31 @@
+Somar a coluna de eletricidade do Our World in Data dá 8 vezes a eletricidade do mundo.
+
+A base pública de energia é um CSV só, com uma linha por lugar e ano. O detalhe é que "lugar" pode ser o Brasil, a América do Sul, a OCDE, os países de renda alta ou o mundo inteiro. Tudo na mesma coluna.
+
+Geração de eletricidade em 2024:
+
+Todas as linhas somadas: 248.902 TWh
+Linha "World": 30.930 TWh
+Só países com código ISO: 30.813 TWh
+
+A consulta roda, nenhum erro aparece e o número está errado.
+
+No Energia no mundo, meu pipeline no Databricks, tratei isso por camadas:
+
+1. A Bronze guarda o CSV original, tudo como texto, com data, lote e origem da carga.
+2. A Silver define os tipos e fica só com países que têm código ISO.
+3. A Gold separa a dimensão de países da tabela de fatos: 17.480 linhas, 220 países.
+4. Uma checagem testa 12 regras. Uma delas compara a soma dos países com a linha "World", de 2000 a 2024. Se a diferença passar de 1%, o job para com erro.
+
+O filtro tem um custo: o Kosovo não tem código ISO na fonte e fica de fora.
+
+As contas ficam em uma metric view, que alimenta o dashboard e um Genie Space. Assim, a parte renovável tem uma conta só nos dois.
+
+Código:
+github.com/vitorh-nascimento/Energy-Our-World-in-Data
+
+Fonte: Our World in Data (CC BY 4.0), arquivo baixado em 29/12/2026.
+
+Qual total duplicado já passou despercebido em um relatório seu?
+
+#EngenhariaDeDados #Databricks #QualidadeDeDados #SQL
